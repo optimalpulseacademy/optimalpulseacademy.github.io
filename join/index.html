@@ -9,11 +9,13 @@
 <!-- Google Ads sign-up measurement. Consent mode: nothing stored until the visitor accepts; never used for ad personalisation. -->
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
-try{if(localStorage.getItem('opa_ads')==='yes'){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted'});}}catch(e){}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"]});
+try{var c=localStorage.getItem('opa_cookies');if(c==='yes'){gtag('consent','update',{analytics_storage:'granted'});}if(c==='no'){gtag('consent','update',{analytics_storage:'denied'});}if(localStorage.getItem('opa_ads')==='yes'){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',analytics_storage:'granted'});}}catch(e){}
 gtag('js',new Date());gtag('config','AW-18596217219',{allow_ad_personalization_signals:false});
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18596217219"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NL64JJQ8"></script>
 
 <link rel="icon" href="/logo-badge.png">
 <title>Free CPB Readiness Check (30 Questions) | OptimalPulse</title>
@@ -745,13 +747,13 @@ $("b-resume").onclick=()=>{S=load();if(S&&S.status==="test")run();else start()};
 </script>
 
 <div id="opa-ads" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:720px;margin:0 auto;background:#0F2B46;color:#fff;border-radius:12px;padding:14px 16px;font:14px/1.45 Inter,Arial,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);border:1px solid #0E8A7E">
-<span>We use a Google cookie only to see whether our Google ads bring people to this waitlist. No tracking across other sites, no ad profiles. <a href="/privacy" style="color:#9fe3d6">Privacy</a></span>
+<span>We count visits with Google Analytics, the same as the rest of our site. If you accept, we also use a Google ads cookie to see whether our ads bring people to this waitlist. No ad profiles, no tracking across other sites. <a href="/privacy" style="color:#9fe3d6">Privacy</a></span>
 <span style="display:inline-flex;gap:8px;margin-left:8px;vertical-align:middle"><button type="button" id="opa-ads-yes" style="border:0;border-radius:8px;padding:7px 14px;font-weight:700;background:#0E8A7E;color:#fff;cursor:pointer">Accept</button><button type="button" id="opa-ads-no" style="border:1px solid #fff;border-radius:8px;padding:7px 14px;font-weight:700;background:transparent;color:#fff;cursor:pointer">Decline</button></span>
 </div>
 <script>
 (function(){var b=document.getElementById('opa-ads'),c=null;try{c=localStorage.getItem('opa_ads')}catch(e){}
 if(!c)b.hidden=false;
-function set(v){try{localStorage.setItem('opa_ads',v)}catch(e){}if(v==='yes')gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted'});b.hidden=true}
+function set(v){try{localStorage.setItem('opa_ads',v)}catch(e){}if(v==='yes')gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',analytics_storage:'granted'});b.hidden=true}
 document.getElementById('opa-ads-yes').onclick=function(){set('yes')};document.getElementById('opa-ads-no').onclick=function(){set('no')};})();
 </script>
 </body>

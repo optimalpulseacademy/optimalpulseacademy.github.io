@@ -283,9 +283,9 @@ kbd{font:600 .72rem var(--mono);border:1px solid var(--line);border-bottom-width
 <main id="v-intro">
   <section class="hero gutter"><div class="inner">
     <div>
-      <span class="eyebrow">Waitlist · CPB billing course opens end of December</span>
+      <span class="eyebrow">Waitlist · Early access from December 5 · Course opens December 28</span>
       <h1 style="margin-top:10px">CPB <span>Readiness Check</span></h1>
-      <p class="lead">Join the waitlist, then take a free 30-question check built on the same platform as the course: timed, or in learning mode with an explanation after every answer. New to billing? You can skip it, and be first to hear when the course opens at the end of December.</p>
+      <p class="lead">Join the waitlist, then take a free 30-question check built on the same platform as the course: timed, or in learning mode with an explanation after every answer. New to billing? You can skip it, and be first to hear when the course opens. Waitlist members can start early, from December 5; everyone else from December 28.</p>
       <div class="cta">
         <a class="primary btnlink" href="#join" id="b-gojoin">Join the waitlist and start</a>
         <button class="ghost-navy" id="b-resume" hidden>Resume where I left off</button>
@@ -379,7 +379,7 @@ kbd{font:600 .72rem var(--mono);border:1px solid var(--line);border-bottom-width
     <div class="card step">
       <span class="stepno">You're on the waitlist</span>
       <h2>Here's what the course will teach you, step by step</h2>
-      <p class="small muted">The CPB billing course opens at the end of December. It starts from zero, so no billing background is needed. We'll email you on launch day.</p>
+      <p class="small muted">Waitlist members get early access from December 5; the course opens to everyone on December 28. It starts from zero, so no billing background is needed. We'll email you when your early access opens.</p>
       <ol class="plan modlist">
         <li><span><b>Modules 1A and 1B · Types of insurance.</b> Medicare, Medicaid, commercial plans, TRICARE and more, and which one pays first.</span></li>
         <li><span><b>Module 2 · Reimbursement and collections.</b> Allowed amounts, deductibles, coinsurance, write-offs and patient balances.</span></li>
@@ -461,7 +461,7 @@ kbd{font:600 .72rem var(--mono);border:1px solid var(--line);border-bottom-width
       <p class="small muted">Built from your 30 answers. Each area shows the course module that teaches it.</p>
       <ol class="plan" id="r-plan"></ol>
     </div>
-    <div class="card next full"><span class="eyebrow">You are on the waitlist</span><h2 style="font-size:1.35rem">The CPB billing course opens at the end of December</h2><p class="saved" id="r-saved" style="color:var(--ink)"></p><div class="prod"><div><b>What happens next</b><span class="small" style="color:var(--on-navy-muted)">We'll email you on launch day with the link and the option you picked. Nothing is charged until you decide to buy.</span></div><div><b>Until then</b><span class="small" style="color:var(--on-navy-muted)">Review every miss below and write the rule in your own words. The course modules shown next to each area teach it from the start.</span></div></div></div>
+    <div class="card next full"><span class="eyebrow">You are on the waitlist</span><h2 style="font-size:1.35rem">Your early access opens December 5</h2><p class="saved" id="r-saved" style="color:var(--ink)"></p><div class="prod"><div><b>What happens next</b><span class="small" style="color:var(--on-navy-muted)">We'll email you on December 5 with the link and the option you picked. Nothing is charged until you decide to buy.</span></div><div><b>Until then</b><span class="small" style="color:var(--on-navy-muted)">Review every miss below and write the rule in your own words. The course modules shown next to each area teach it from the start.</span></div></div></div>
     <div class="card full">
       <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><h2 style="font-size:1.2rem">Answer review</h2>
         <div class="filters" id="filters"><button data-f="all" aria-pressed="true">All</button><button data-f="no" aria-pressed="false">Incorrect</button><button data-f="flag" aria-pressed="false">Flagged</button></div></div>
@@ -703,7 +703,7 @@ function finish(){clearInterval(tick);S.status="done";clear();
  else if(used/N<20)plan.push(`<b>Slow down a little.</b> You averaged ${Math.max(1,Math.round(used/N))} seconds a question. On exam day, read every case fully: you have about 1 minute 45 seconds for each question.`);
  else plan.push(`<b>Keep your pace.</b> At ${Math.round(used/N)} seconds a question you'd finish the real exam in time. Practice under the full 4-hour clock to build stamina.`);
  if(S.flag.some(Boolean))plan.push(`<b>Look at your flagged questions.</b> Use the Flagged filter below. They show where you were unsure, even when you guessed right.`);
- plan.push(`<b>Use the course for your weak areas.</b> Each area above shows the module that teaches it. The course opens at the end of December and includes three full 135-question mocks.`);
+ plan.push(`<b>Use the course for your weak areas.</b> Each area above shows the module that teaches it. Early access opens December 5 for waitlist members, and the course includes three full 135-question mocks.`);
  $("r-plan").innerHTML=plan.map(x=>`<li><span>${x}</span></li>`).join("");
  if(PROFILE){PROFILE.attempt=(PROFILE.attempt||0)+1;try{localStorage.setItem("opa-cpb-wait-profile",JSON.stringify(PROFILE))}catch(e){}
   send({stage:S.mode==="study"?"Finished (learning mode)":"Finished (timed)",score:pct,correct:c+"/"+N,time:fmt(used),areas:per.map(p=>AREAS[p.a]+" "+p.g+"/"+p.t).join("; ")});

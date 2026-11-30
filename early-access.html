@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Your early access | OptimalPulse Academy</title>
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0f2b46;--ink:#1d2733;--muted:#5b6b7b;--line:#e3e9ef;--soft:#f5f8fb;--teal:#0e8a7e;--teal-l:#e4f6f1;--red:#b91c1c;--red-l:#fee2e2}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--soft);line-height:1.6;font-size:16px}
+a{color:var(--teal)}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.bar{max-width:720px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:10px}
+.bar img{width:32px;height:32px}.bar b{color:var(--navy);font-weight:800}
+main{max-width:720px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px))}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);margin:0 0 6px}
+h1{font-size:28px;line-height:1.2;color:var(--navy);margin:0 0 8px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 1px 2px rgba(16,32,48,.05),0 6px 18px rgba(16,32,48,.05)}
+.gift{display:flex;gap:12px;align-items:flex-start;background:var(--teal-l);border-radius:12px;padding:12px 14px;margin-bottom:18px;font-size:15px}
+.gift b{color:var(--navy)}
+fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:700;color:var(--navy);margin-bottom:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:9px;cursor:pointer;background:#fff}
+.opt:has(input:checked){border-color:var(--teal);background:var(--teal-l)}
+.opt input{margin-top:4px;accent-color:var(--teal)}
+.opt span{flex:1;min-width:0;font-weight:600}.opt span em{display:block;font-style:normal;font-weight:400;color:var(--muted);font-size:14px}
+.opt strong{white-space:nowrap;color:var(--navy)}
+label.f{display:block;font-weight:600;font-size:14px;margin:4px 0 14px}
+select{width:100%;margin-top:6px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;background:#fff}
+.cons{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#33414f;margin:16px 0}.cons input{margin-top:3px;accent-color:var(--teal)}
+.secure{display:flex;gap:12px;align-items:center;border:1px solid var(--teal);background:var(--teal-l);border-radius:10px;padding:11px 14px;margin:0 0 14px;font-size:14px}
+.secure b{display:block;color:var(--navy)}
+button{width:100%;border:0;border-radius:10px;padding:14px;font:inherit;font-weight:700;background:var(--navy);color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+.err{background:var(--red-l);color:var(--red);border-radius:10px;padding:10px 12px;font-size:14px}
+.small{font-size:13.5px;color:var(--muted)}
+.ar{direction:rtl;text-align:right;background:var(--soft);border-radius:10px;padding:10px 14px;margin-top:14px;font-size:15px}
+.ar p{margin:0}
+</style>
+</head>
+<body>
+<header><div class="bar"><img src="/logo.png" alt=""><b>OptimalPulse Academy</b></div></header>
+<main>
+<p class="eyebrow">Early access · CPB Exam Prep Course</p>
+<h1 id="h">Checking your personal link…</h1>
+<p class="lead" id="lead">One moment.</p>
+
+<div id="bad" class="card" hidden>
+<p id="bad-msg" style="margin-top:0"></p>
+<p class="small" style="margin-bottom:0">Need help? Email <b>info@optimalpulseacademy.com</b> from the address you joined the waitlist with.</p>
+</div>
+
+<form id="form" class="card" hidden novalidate>
+<div class="gift"><span aria-hidden="true">🎁</span><div><b>13 months of access</b> instead of 12, as a thank-you for joining early. This link is for you only and works until <b>December 27</b>.</div></div>
+<fieldset><legend>Choose your package</legend><div id="opts"></div></fieldset>
+<label class="f" id="gov-wrap" hidden>Governorate (for delivery of the printed book)
+<select id="gov"><option value="">Choose your governorate</option></select></label>
+<p class="small" id="print-note" hidden>Delivery inside Egypt is included. You type your address on the payment page.</p>
+<label class="cons"><input type="checkbox" id="cons"><span>I agree to the <a href="/egypt-terms" target="_blank">Terms</a> and <a href="/egypt-refund-policy" target="_blank">Refund policy</a>, and to OptimalPulse Academy using my name and email only to process this order (see the <a href="/privacy" target="_blank">privacy policy</a>).</span></label>
+<p id="err" class="err" role="alert" hidden></p>
+<div class="secure"><span aria-hidden="true">🔒</span><div><b>Secured by XPay</b>Visa · Mastercard. You type your card on XPay's page, so your card details never reach us.</div></div>
+<button id="btn" type="submit">Continue to payment</button>
+<p class="small">The course is for your personal use. Access lasts 13 months from the day you pay.</p>
+<div class="ar"><p>اختار الباقة واضغط Continue to payment، وهتدفع بالكارت على صفحة XPay الآمنة. بعد الدفع هيوصلك إيميل فيه كود الكورس وخطوات الدخول.</p></div>
+</form>
+</main>
+<script>
+(function(){
+var API='https://script.google.com/macros/s/AKfycbx_BOxj1ulFHj_xM67iDGVSOOMYmvIMSTqslfIXMbT4olxg97XxRf4T0S9tWhcoj1FwSw/exec';
+var t=(new URLSearchParams(location.search).get('t')||'').toLowerCase();
+var $=function(i){return document.getElementById(i)};
+var LABEL={EA_COURSE:['CPB Exam Prep Course','Online course · 13 months'],EA_COURSE_PDF:['Course + From Zero to CPB® (PDF)','Online course + the study guide as a PDF'],EA_COURSE_PRINT:['Course + From Zero to CPB® (printed)','Online course + the printed study guide, delivered in Egypt']};
+function bad(h,m){$('h').textContent=h;$('lead').textContent='';$('bad-msg').textContent=m;$('bad').hidden=false;$('form').hidden=true}
+function fmt(n){return Number(n).toLocaleString('en-US')+' EGP'}
+if(!/^[a-f0-9]{32}$/.test(t)){bad('This link is not complete','Please open the link exactly as it is in your invitation email.');return}
+var info=null;
+fetch(API+'?a=eb&t='+t,{referrerPolicy:'no-referrer'}).then(function(r){return r.json()}).then(function(d){
+ if(!d.ok){
+  if(d.err==='used')return bad('You already have the course','This link has been used for a completed payment. Check your email for the course code and sign-in steps.');
+  if(d.err==='ended')return bad('Early access has ended','Personal links worked until December 27. The course is now available on our website.');
+  return bad('We could not open this link','Please open the link exactly as it is in your invitation email.');
+ }
+ info=d;
+ $('h').textContent='Hello '+d.first+', your early access is ready';
+ $('lead').textContent='Choose a package and pay by card. Your price is shown next to each option.';
+ d.opts.forEach(function(o){
+  var l=document.createElement('label');l.className='opt';
+  var i=document.createElement('input');i.type='radio';i.name='pkg';i.value=o.k;if(o.k===d.pkg)i.checked=true;if(o.print)i.dataset.print='1';
+  var s=document.createElement('span');s.textContent=(LABEL[o.k]||[o.name])[0];var e=document.createElement('em');e.textContent=(LABEL[o.k]||['',''])[1];s.appendChild(e);
+  var b=document.createElement('strong');b.textContent=fmt(o.price);
+  l.appendChild(i);l.appendChild(s);l.appendChild(b);$('opts').appendChild(l);
+  i.addEventListener('change',upd);
+ });
+ d.govs.forEach(function(g){var o=document.createElement('option');o.value=o.textContent=g;$('gov').appendChild(o)});
+ upd();$('form').hidden=false;
+}).catch(function(){bad('We could not check your link','Please check your internet connection and reload this page.')});
+function pick(){var c=document.querySelector('input[name=pkg]:checked');return c}
+function upd(){var c=pick(),p=!!(c&&c.dataset.print);$('gov-wrap').hidden=!p;$('print-note').hidden=!p}
+function err(m){$('err').textContent=m;$('err').hidden=!m}
+$('form').addEventListener('submit',function(ev){
+ ev.preventDefault();err('');
+ var c=pick();if(!c)return err('Please choose a package.');
+ var p=!!c.dataset.print,g=$('gov').value;
+ if(p&&!g)return err('Please choose your governorate for delivery.');
+ if(!$('cons').checked)return err('Please tick the box to agree to the Terms and Refund policy.');
+ $('btn').disabled=true;$('btn').textContent='Opening the secure payment page…';
+ fetch(API,{method:'POST',body:new URLSearchParams({eb:t,items:c.value,gov:p?g:'',consent:'yes'}),referrerPolicy:'no-referrer'}).then(function(r){return r.json()}).then(function(d){
+  if(d.ok&&/^https:\/\//.test(d.url)){location.href=d.url;return}
+  var m={used:'This link has already been used for a completed payment.',ended:'Early access has ended.',gov:'Please choose your governorate for delivery.',limit:'We are getting many orders right now. Please try again in an hour.',pay:'The payment page could not open. Please try again in a few minutes.'}[d.err]||'Something went wrong. Please reload the page and try again.';
+  err(m);$('btn').disabled=false;$('btn').textContent='Continue to payment';
+ }).catch(function(){err('Connection problem. Please try again.');$('btn').disabled=false;$('btn').textContent='Continue to payment'});
+});
+})();
+</script>
+</body>
+</html>

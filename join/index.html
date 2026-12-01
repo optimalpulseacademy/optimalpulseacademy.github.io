@@ -99,6 +99,7 @@ a.btnlink{display:inline-block;text-decoration:none;font:600 .92rem var(--body);
 .int{display:flex;align-items:center;gap:10px;border:1px solid var(--line,#d9e2ea);border-radius:10px;padding:10px 14px;cursor:pointer;flex:1 1 200px;min-width:0}
 .int input{width:18px;height:18px;accent-color:var(--teal);margin:0;flex:none}
 .int:has(input:checked){border-color:var(--teal);background:var(--teal-soft,#e4f6f1)}
+.opt-box{border:1.5px dashed var(--line);border-radius:12px;padding:10px 14px;margin:4px 0}.opt-box>summary{cursor:pointer;font-weight:600;color:var(--teal);list-style:none}.opt-box>summary::-webkit-details-marker{display:none}.opt-box[open]>summary{margin-bottom:10px}.opt-box .pkgs{margin-top:8px}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:.86rem}
 .consent input{margin-top:3px;accent-color:var(--teal)}
 .saved{background:var(--teal-soft);border:1px solid transparent;border-radius:12px;padding:12px 14px;font-size:.9rem}
@@ -284,10 +285,11 @@ kbd{font:600 .72rem var(--mono);border:1px solid var(--line);border-bottom-width
   <section class="hero gutter"><div class="inner">
     <div>
       <span class="eyebrow">Waitlist · Early access from December 5 · Course opens December 28</span>
-      <h1 style="margin-top:10px">CPB <span>Readiness Check</span></h1>
-      <p class="lead">Join the waitlist, then take a free 30-question check built on the same platform as the course: timed, or in learning mode with an explanation after every answer. New to billing? You can skip it, and be first to hear when the course opens. Waitlist members can start early, from December 5; everyone else from December 28.</p>
+      <h1 style="margin-top:10px">Free CPB <span>Readiness Check</span></h1>
+      <p class="lead">30 CPB-style questions. Instant score by exam area, an explanation for every answer and a study plan built from your results. Free.</p>
+      <p class="small" style="margin-top:2px;color:var(--on-navy-muted)">Starting the check also saves your early-access spot for the course (from December 5).</p>
       <div class="cta">
-        <a class="primary btnlink" href="#join" id="b-gojoin">Join the waitlist and start</a>
+        <a class="primary btnlink" href="#join" id="b-gojoin">Start my free check</a>
         <button class="ghost-navy" id="b-resume" hidden>Resume where I left off</button>
       </div>
     </div>
@@ -305,9 +307,9 @@ kbd{font:600 .72rem var(--mono);border:1px solid var(--line);border-bottom-width
     </div>
   </div></section>
   <section class="brief gutter"><div class="inner">
-    <div class="card"><span class="num">STEP 1</span><h3>Tell us about you</h3><p class="small muted">Your name, email and country, plus a few words about you if you like. About a minute.</p></div>
-    <div class="card"><span class="num">STEP 2</span><h3>Pick the option you would choose</h3><p class="small muted">See every option and its price. It is not a purchase: nothing is charged, and you can change your mind on launch day.</p></div>
-    <div class="card"><span class="num">STEP 3</span><h3>Choose your path</h3><p class="small muted">A timed check with a full score report, an untimed learning mode with an explanation after each answer, or skip it for now. Your spot is saved either way.</p></div>
+    <div class="card"><span class="num">YOU GET</span><h3>Your score by exam area</h3><p class="small muted">See which of the 7 CPB exam areas you are strong in and which need work, with the 70% pass line marked.</p></div>
+    <div class="card"><span class="num">YOU GET</span><h3>Every answer explained</h3><p class="small muted">Pick learning mode and see why each answer is right, like a mini lesson. Or go timed, like exam day.</p></div>
+    <div class="card"><span class="num">YOU GET</span><h3>A study plan for you</h3><p class="small muted">Built from your answers, with the course module that teaches each weak area. Takes about a minute to start.</p></div>
     <p class="legal">Original practice questions written by OptimalPulse Academy and checked against CMS, HHS, OIG, NUCC and X12 sources in November 2026. Your details are used only to manage the waitlist and tell you about the course. Not affiliated with or endorsed by AAPC. CPB is a credential of AAPC. A practice score does not predict or guarantee an exam result.</p>
   </div></section>
 
@@ -320,13 +322,8 @@ kbd{font:600 .72rem var(--mono);border:1px solid var(--line);border-bottom-width
         <div class="field"><label for="i-name">Full name</label><input type="text" id="i-name" autocomplete="name" maxlength="80" required></div>
         <div class="field"><label for="i-email">Email</label><input type="email" id="i-email" autocomplete="email" maxlength="120" required></div>
         <div class="field"><label for="i-country">Country</label><select id="i-country" required></select></div>
-        <div class="field full"><span class="lbl">Which course are you interested in? <span class="opt-l">(tick one or both)</span></span>
-          <div class="ints">
-            <label class="int"><input type="checkbox" name="interest" value="Billing (CPB)"><span><b>Medical billing</b> (CPB)</span></label>
-            <label class="int"><input type="checkbox" name="interest" value="Coding (CPC)"><span><b>Medical coding</b> (CPC)</span></label>
-          </div></div>
-        <div class="about full">
-          <div class="field"><label for="i-role">Tell us about yourself <span class="opt-l">(optional, but it helps us shape the course for you)</span></label>
+        <details class="about full opt-box"><summary>+ Add a few words about you <span class="opt-l">(optional)</span></summary>
+          <div class="field"><label for="i-role">Tell us about yourself <span class="opt-l">(it helps us shape the course for you)</span></label>
             <p class="hint">In your own words, a few lines about:</p>
             <ul class="hintlist">
               <li><b>Current role:</b> your job now and where, or if you are a student or not working</li>
@@ -335,12 +332,13 @@ kbd{font:600 .72rem var(--mono);border:1px solid var(--line);border-bottom-width
               <li><b>Your goal:</b> what you want from the course, and by when</li>
             </ul>
             <textarea id="i-role" rows="5" maxlength="800" placeholder="e.g. I'm a pharmacist at a private hospital in Cairo (3 years). Bachelor of Pharmacy. No billing experience yet, but I handle insurance approvals. I want to pass the CPB and get a remote job with a US practice by next summer."></textarea></div>
-        </div>
+        </details>
       </div>
     </div>
     <div class="card step">
       <span class="stepno">Step 2 of 2</span>
-      <h2>Which option would you choose when the course opens?</h2>
+      <h2>Almost done</h2>
+      <details class="opt-box" id="pkg-box"><summary>Which option interests you? <span class="opt-l">(optional, see the options)</span></summary>
       <p class="pricenote" id="pricenote"></p>
       <div class="pkgs" role="radiogroup" aria-label="Package options" id="pkgs">
         <label class="pkg"><input type="radio" name="pkg" value="Study guide PDF"><span class="pn">Study guide (PDF)</span><span class="pp" data-p="guide"></span><ul><li>From Zero to CPB, 177 pages</li><li>Read on any device</li></ul></label>
@@ -351,9 +349,10 @@ kbd{font:600 .72rem var(--mono);border:1px solid var(--line);border-bottom-width
         <label class="pkg unsure"><input type="radio" name="pkg" value="Not sure yet"><span class="pn">Not sure yet</span><span class="small muted">That's fine. You'll still get the exam and the launch news.</span></label>
       </div>
       <p class="small muted">Nothing is charged now. Already bought the study guide PDF? You can upgrade to the course + guide bundle within 7 days of your purchase and pay only the difference. If you buy the guide before launch, your 7 days start on the day the course opens.</p>
+      </details>
       <label class="consent"><input type="checkbox" id="i-consent" required><span>Email me about the course launch. OptimalPulse Academy keeps your details private, never sells or shares them, and you can ask us to delete them at any time. <a href="https://optimalpulseacademy.com/privacy" target="_blank" rel="noopener">Privacy policy</a>.</span></label>
       <p class="err" id="j-err" role="alert"></p>
-      <div class="startrow"><button type="submit" class="primary" id="b-start">Join the waitlist</button><span class="small muted">Next, you choose: timed check, learning mode, or skip</span></div>
+      <div class="startrow"><button type="submit" class="primary" id="b-start">Start my free check</button><span class="small muted">Next, choose: timed, learning mode, or skip. Nothing is charged.</span></div>
     </div>
     </form>
   </div></section>
@@ -607,11 +606,11 @@ function vals(n){return [...document.querySelectorAll(`input[name="${n}"]:checke
 let PROFILE=null;try{PROFILE=JSON.parse(localStorage.getItem("opa-cpb-wait-profile")||"null")}catch(e){}
 const TRAFFIC=(()=>{let s="";try{s=(new URLSearchParams(location.search).get("src")||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,30)}catch(e){}if(!s){try{const r=document.referrer?new URL(document.referrer).hostname.replace(/^www\./,""):"";if(r&&!/optimalpulseacademy/.test(r))s="ref:"+r.slice(0,40)}catch(e){}}return s||"direct"})();
 function readProfile(){
- const name=$("i-name").value.trim(),email=$("i-email").value.trim(),country=$("i-country").value,pkg=val("pkg");
- const err=!name?"Please enter your name.":!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)?"Please enter a valid email address.":!country?"Please choose your country.":!pkg?"Please pick the option you would choose (or Not sure yet).":!$("i-consent").checked?"Please tick the box so we can email you about the launch.":"";
+ const name=$("i-name").value.trim(),email=$("i-email").value.trim(),country=$("i-country").value,pkg=val("pkg")||"Not sure yet";
+ const err=!name?"Please enter your name.":!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)?"Please enter a valid email address.":!country?"Please choose your country.":!$("i-consent").checked?"Please tick the box so we can email you about the launch.":"";
  if(err){$("j-err").textContent=err;return null}
  $("j-err").textContent="";
- return {name,email,country,detected:DETECTED,currency:cur(),role:$("i-role").value.trim(),med:"",exp:"",cert:"",goal:"",src:TRAFFIC,interest:vals("interest"),pkg,attempt:0};
+ return {name,email,country,detected:DETECTED,currency:cur(),role:$("i-role").value.trim(),med:"",exp:"",cert:"",goal:"",src:TRAFFIC,interest:vals("interest")||"Billing (CPB)",pkg,attempt:0};
 }
 $("f-join").addEventListener("submit",e=>{e.preventDefault();const p=readProfile();if(!p)return;
  p.attempt=(PROFILE&&PROFILE.email===p.email?PROFILE.attempt:0);PROFILE=p;try{localStorage.setItem("opa-cpb-wait-profile",JSON.stringify(p))}catch(e){}
@@ -752,8 +751,8 @@ $("b-resume").onclick=()=>{S=load();if(S&&S.status==="test")run();else start()};
 </div>
 <script>
 (function(){var b=document.getElementById('opa-ads'),c=null;try{c=localStorage.getItem('opa_ads')}catch(e){}
-if(!c)b.hidden=false;
-function set(v){try{localStorage.setItem('opa_ads',v)}catch(e){}if(v==='yes')gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',analytics_storage:'granted'});b.hidden=true}
+if(!c){b.hidden=false;document.body.style.paddingBottom=(b.offsetHeight+24)+'px'}
+function set(v){try{localStorage.setItem('opa_ads',v)}catch(e){}if(v==='yes')gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',analytics_storage:'granted'});b.hidden=true;document.body.style.paddingBottom=''}
 document.getElementById('opa-ads-yes').onclick=function(){set('yes')};document.getElementById('opa-ads-no').onclick=function(){set('no')};})();
 </script>
 </body>

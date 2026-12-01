@@ -11,9 +11,10 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
   gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"]});
-  try{var c=localStorage.getItem('opa_cookies');if(c==='yes'){gtag('consent','update',{analytics_storage:'granted'});}if(c==='no'){gtag('consent','update',{analytics_storage:'denied'});}}catch(e){}
-  gtag('js', new Date());
+  try{var c=localStorage.getItem('opa_cookies');if(c==='yes'){gtag('consent','update',{analytics_storage:'granted'});}if(c==='no'){gtag('consent','update',{analytics_storage:'denied'});}if(localStorage.getItem('opa_ads')==='yes'){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted'});}}catch(e){}
+  gtag('js', new Date());gtag('config','AW-18596217219',{allow_ad_personalization_signals:false});
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18596217219"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NL64JJQ8"></script>
 <link rel="icon" href="/logo-badge.png">
 <title>CPB Mini-Mock | OptimalPulse Academy</title>
@@ -471,7 +472,7 @@ $("mm-form").addEventListener("submit",async e=>{e.preventDefault();
  try{await fetch(MMFORM,{method:"POST",mode:"no-cors",body:fd})}catch(x){}
  let ok=false,msg="";
  try{const r=await fetch("https://learn.optimalpulseacademy.com/api/mm-report",{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({name,email,consent:true,areas:MM.per.map(p=>({g:p.g,t:p.t})),secs:MM.used})});const d=await r.json();ok=!!d.ok;msg=d.msg||""}catch(x){}
- try{gtag("event","generate_lead",{form:"minimock_results"})}catch(x){}
+ try{gtag("event","generate_lead",{form:"minimock_results"});gtag("event","conversion",{send_to:"AW-18596217219/Xv9LCOr05r8dEIODr6NF"})}catch(x){}
  $("mm-form").hidden=true;$("mm-ok").hidden=false;
  $("mm-ok").textContent=ok?`Sent to ${email}. Check your inbox (and spam) in a minute. You're also on the early-access list for the course.`:(msg||"We saved your details, but couldn't send the email just now. We'll send your plan by email soon.")+" You're on the early-access list for the course.";
 });

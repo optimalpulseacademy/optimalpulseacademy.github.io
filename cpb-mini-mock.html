@@ -207,6 +207,7 @@ kbd{font:600 .72rem var(--mono);border:1px solid var(--line);border-bottom-width
 .full{grid-column:1/-1}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:.88rem;z-index:40}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.mmcap{border:1.5px solid var(--teal)}.mmrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}.mmrow label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:.88rem}.mmrow input{font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px}.mmcons{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;margin:4px 0 10px}.mmcons input{margin-top:3px;accent-color:var(--teal)}.mmerr{color:var(--bad);font-size:.88rem;min-height:1em;margin:0 0 8px}.mmok{font-weight:600;color:var(--teal)}@media (max-width:560px){.mmrow{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -306,6 +307,19 @@ kbd{font:600 .72rem var(--mono);border:1px solid var(--line);border-bottom-width
     <div class="card stat"><b id="s-e">0:00</b><span>projected time for 135 questions (the exam allows 4 hours)</span></div>
   </div></section>
   <section class="rbody gutter"><div class="inner">
+    <div class="card full mmcap" id="mmcap">
+      <span class="eyebrow">Free</span>
+      <h2 style="font-size:1.25rem">Email me my results and a 4-week study plan</h2>
+      <p class="small muted">Your score by area plus a week-by-week plan built from your answers, so you can come back to it. One email, sent now.</p>
+      <form id="mm-form" novalidate>
+        <div class="mmrow"><label>First name<input type="text" id="mm-name" autocomplete="given-name" maxlength="40" required></label>
+        <label>Email<input type="email" id="mm-email" autocomplete="email" maxlength="120" required></label></div>
+        <label class="mmcons"><input type="checkbox" id="mm-consent" required><span>Email me my results and news about the CPB course. I can unsubscribe any time by replying "stop". <a href="/privacy" target="_blank" rel="noopener">Privacy policy</a>.</span></label>
+        <p class="mmerr" id="mm-err" role="alert"></p>
+        <button type="submit" class="primary" id="mm-btn">Email me my plan</button>
+      </form>
+      <p class="mmok" id="mm-ok" hidden></p>
+    </div>
     <div class="card">
       <h2 style="font-size:1.2rem">Score by exam area</h2>
       <p class="small muted">The line marks 70%. On the real exam, case analysis is the largest area (34 of 135 questions).</p>
@@ -321,7 +335,7 @@ kbd{font:600 .72rem var(--mono);border:1px solid var(--line);border-bottom-width
       <h2 style="font-size:1.35rem">Take the full-length version</h2>
       <div class="prod">
         <div><b>CPB Question Bank</b><span class="small muted">3 full mock exams of 135 questions and 4 hours each, scored by area, with a reason and source for every answer. Also included in the course.</span></div>
-        <div><b>CPB Exam Prep Course</b><span class="small muted">Seven modules with job labs on real billing documents. The 3 mock exams are included. Early access is open for the waitlist.</span></div>
+        <div><b>CPB Exam Prep Course</b><span class="small muted">Nine modules from zero, with job labs on real billing documents. The 3 mock exams are included. Early access is open for the waitlist.</span></div>
       </div>
       <p class="small muted">Join the waitlist for early access: <a href="/join?src=minimock">optimalpulseacademy.com/join</a></p>
     </div>
@@ -440,6 +454,27 @@ document.addEventListener("keydown",e=>{if($("v-test").hidden||!$("modal").hidde
  else if(e.key==="ArrowRight"){go(S.cur+1);e.preventDefault()}else if(e.key==="ArrowLeft"){go(S.cur-1);e.preventDefault()}
  else if(k==="f"){toggleFlag();e.preventDefault()}});
 
+
+/* results email capture */
+let MM=null;
+const MMFORM="https://docs.google.com/forms/d/e/1FAIpQLSfZuwn4unWHO6LWqY0v5P9C8LsO-AJF9NZT3b44d-c2nkkvtg/formResponse";
+const MMF={stage:"entry.2043634291",name:"entry.21170117",email:"entry.1528377650",pkg:"entry.2144943833",score:"entry.1470017725",correct:"entry.741159800",time:"entry.991247628",areas:"entry.1374456410",src:"entry.207673909",interest:"entry.1931522034"};
+const MMSRC=(()=>{let s="";try{s=(new URLSearchParams(location.search).get("src")||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,30)}catch(e){}if(!s){try{const r=document.referrer?new URL(document.referrer).hostname.replace(/^www\./,""):"";if(r&&!/optimalpulseacademy/.test(r))s="ref:"+r.slice(0,40)}catch(e){}}return "minimock"+(s?"-"+s:"")})();
+$("mm-form").addEventListener("submit",async e=>{e.preventDefault();
+ const name=$("mm-name").value.trim(),email=$("mm-email").value.trim(),err=$("mm-err");
+ const m=!name?"Please enter your first name.":!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)?"Please enter a valid email address.":!$("mm-consent").checked?"Please tick the box so we can email you.":"";
+ err.textContent=m;if(m||!MM)return;
+ const btn=$("mm-btn");btn.disabled=true;btn.textContent="Sending…";
+ const weak=MM.per.filter(p=>p.g/p.t<.7).map(p=>AREAS[p.a]).join(", ")||"none";
+ const fd=new URLSearchParams();const put=(k,v)=>fd.append(MMF[k],v);
+ put("stage","Mini-mock");put("name",name);put("email",email);put("pkg","Not sure yet");put("score",S.pct+"%");put("correct",MM.c+"/"+N);put("time",fmt(MM.used));put("areas","Weak: "+weak);put("src",MMSRC);put("interest","Billing (CPB)");
+ try{await fetch(MMFORM,{method:"POST",mode:"no-cors",body:fd})}catch(x){}
+ let ok=false,msg="";
+ try{const r=await fetch("https://learn.optimalpulseacademy.com/api/mm-report",{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({name,email,consent:true,areas:MM.per.map(p=>({g:p.g,t:p.t})),secs:MM.used})});const d=await r.json();ok=!!d.ok;msg=d.msg||""}catch(x){}
+ try{gtag("event","generate_lead",{form:"minimock_results"})}catch(x){}
+ $("mm-form").hidden=true;$("mm-ok").hidden=false;
+ $("mm-ok").textContent=ok?`Sent to ${email}. Check your inbox (and spam) in a minute. You're also on the early-access list for the course.`:(msg||"We saved your details, but couldn't send the email just now. We'll send your plan by email soon.")+" You're on the early-access list for the course.";
+});
 /* results */
 function finish(){clearInterval(tick);S.status="done";clear();
  const right=Q.map((q,i)=>S.ans[i]!==null&&S.order[i][S.ans[i]]===q.k);
@@ -465,7 +500,7 @@ function finish(){clearInterval(tick);S.status="done";clear();
  if(S.flag.some(Boolean))plan.push(`<b>Look at your flagged questions.</b> Use the Flagged filter below. They show where you were unsure, even when you guessed right.`);
  plan.push(`<b>Take a full-length mock.</b> 135 questions in 4 hours is the best way to check you're ready.`);
  $("r-plan").innerHTML=plan.map(x=>`<li><span>${x}</span></li>`).join("");
- S.right=right;S.pct=pct;filter="all";document.querySelectorAll("#filters button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f==="all"));renderReview()}
+ S.right=right;S.pct=pct;MM={per,c,used};try{gtag("event","minimock_finished",{score_pct:pct})}catch(e){}filter="all";document.querySelectorAll("#filters button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f==="all"));renderReview()}
 function renderReview(){const L="ABCD";
  $("r-review").innerHTML=Q.map((q,i)=>{const ok=S.right[i],o=shown(i),ya=S.ans[i],ci=S.order[i].indexOf(q.k);
   if(filter==="no"&&ok)return"";if(filter==="flag"&&!S.flag[i])return"";const src=SRC[q.r];

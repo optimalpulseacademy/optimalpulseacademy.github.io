@@ -272,7 +272,7 @@ kbd{font:600 .72rem var(--mono);border:1px solid var(--line);border-bottom-width
 .full{grid-column:1/-1}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:.88rem;z-index:40}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-.studywhy{margin-top:14px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);line-height:1.55}.studywhy b{color:var(--navy)}</style>
+.studywhy{margin-top:14px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);line-height:1.55}.studywhy b{color:var(--navy)}.fbq .inner{padding-block:0 18px}.fbq .card{padding:22px;display:flex;flex-direction:column;gap:16px}.fbq .opts>button.fbo{flex:0 0 auto;width:auto;display:inline-block}.fbq .fq{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;border:0;min-width:0}.fbq .fq legend{font-weight:600;padding:0;margin-bottom:8px}.fbq .opts{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px}.fbq button.fbo{font:inherit;font-size:.92rem;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;min-height:44px;cursor:pointer}.fbq button.fbo:hover{border-color:var(--teal)}.fbq button.fbo[aria-pressed=true]{border-color:var(--teal);background:var(--teal-soft);font-weight:600}.fbq details summary{cursor:pointer;color:var(--teal);font-weight:600;font-size:.92rem}.fbq textarea{font:inherit;color:var(--ink);background:var(--sunk);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:64px;margin-top:8px;resize:vertical}.fbq .fok{color:var(--good);font-weight:600;font-size:.92rem;min-height:1.3em;margin:0}</style>
 </head>
 <body>
 
@@ -449,6 +449,12 @@ kbd{font:600 .72rem var(--mono);border:1px solid var(--line);border-bottom-width
     <div class="card stat"><b id="s-p">0s</b><span>average per question</span></div>
     <div class="card stat"><b id="s-e">0:00</b><span>projected time for 135 questions (the exam allows 4 hours)</span></div>
   </div></section>
+  <section class="fbq gutter" id="fbq" aria-labelledby="fbq-h"><div class="inner"><div class="card">
+    <div><h2 id="fbq-h" style="font-size:1.2rem">Quick feedback: 3 taps, no typing</h2><p class="small muted">It helps us make the course better. Answer one, two or all three.</p></div>
+    <fieldset class="fq"><legend>1. How was this practice test?</legend><div class="opts"><button type="button" class="fbo" data-q="d" data-v="Too hard" aria-pressed="false">😕 Too hard</button><button type="button" class="fbo" data-q="d" data-v="About right" aria-pressed="false">🙂 About right</button><button type="button" class="fbo" data-q="d" data-v="Too easy" aria-pressed="false">😎 Too easy</button></div></fieldset><fieldset class="fq"><legend>2. What would help you most now?</legend><div class="opts"><button type="button" class="fbo" data-q="h" data-v="More practice questions" aria-pressed="false">More practice questions</button><button type="button" class="fbo" data-q="h" data-v="Explanations of my weak areas" aria-pressed="false">Explanations of my weak areas</button><button type="button" class="fbo" data-q="h" data-v="A full study plan" aria-pressed="false">A full study plan</button><button type="button" class="fbo" data-q="h" data-v="Just exploring" aria-pressed="false">Just exploring</button></div></fieldset><fieldset class="fq"><legend>3. How did you find us?</legend><div class="opts"><button type="button" class="fbo" data-q="f" data-v="Google" aria-pressed="false">Google</button><button type="button" class="fbo" data-q="f" data-v="Facebook" aria-pressed="false">Facebook</button><button type="button" class="fbo" data-q="f" data-v="WhatsApp group" aria-pressed="false">WhatsApp group</button><button type="button" class="fbo" data-q="f" data-v="LinkedIn" aria-pressed="false">LinkedIn</button><button type="button" class="fbo" data-q="f" data-v="YouTube or TikTok" aria-pressed="false">YouTube or TikTok</button><button type="button" class="fbo" data-q="f" data-v="A friend" aria-pressed="false">A friend</button><button type="button" class="fbo" data-q="f" data-v="Other" aria-pressed="false">Other</button></div></fieldset>
+    <details><summary>+ Anything else? (optional)</summary><label class="small muted" for="fb-note" style="display:block;margin-top:6px">A few words about what you liked or what was hard</label><textarea id="fb-note" maxlength="400"></textarea></details>
+    <p class="fok" id="fb-ok" role="status" aria-live="polite"></p>
+  </div></div></section>
   <section class="rbody gutter"><div class="inner">
     <div class="card">
       <h2 style="font-size:1.2rem">Score by exam area</h2>
@@ -754,6 +760,24 @@ $("b-resume").onclick=()=>{S=load();if(S&&S.status==="test")run();else start()};
 if(!c){b.hidden=false;document.body.style.paddingBottom=(b.offsetHeight+24)+'px'}
 function set(v){try{localStorage.setItem('opa_ads',v)}catch(e){}if(v==='yes')gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',analytics_storage:'granted'});b.hidden=true;document.body.style.paddingBottom=''}
 document.getElementById('opa-ads-yes').onclick=function(){set('yes')};document.getElementById('opa-ads-no').onclick=function(){set('no')};})();
+window.FBCFG={stage:"Feedback (Readiness Check)",who:()=>PROFILE?{name:PROFILE.name,email:PROFILE.email}:{},src:()=>TRAFFIC};
+/* quick feedback: each tap is saved (one row per visitor, sent a few seconds after the last tap or when the page closes) */
+(function(){const box=document.getElementById("fbq");if(!box)return;
+ const FB={d:"",h:"",f:"",n:""};let sent="",tm=null;
+ const IDS={"stage": "entry.2043634291", "name": "entry.21170117", "email": "entry.1528377650", "score": "entry.1470017725", "med": "entry.348610991", "goal": "entry.1346364995", "role": "entry.885056963", "src": "entry.207673909", "interest": "entry.1931522034"},URL_="https://docs.google.com/forms/d/e/1FAIpQLSfZuwn4unWHO6LWqY0v5P9C8LsO-AJF9NZT3b44d-c2nkkvtg/formResponse";
+ box.addEventListener("click",e=>{const b=e.target.closest("button[data-q]");if(!b)return;const k=b.dataset.q;
+  FB[k]=FB[k]===b.dataset.v?"":b.dataset.v;box.querySelectorAll('button[data-q="'+k+'"]').forEach(x=>x.setAttribute("aria-pressed",String(FB[k]===x.dataset.v)));thanks();later(4000)});
+ const note=document.getElementById("fb-note");note.addEventListener("input",()=>{FB.n=note.value.trim().slice(0,400);later(8000)});
+ function thanks(){const n=["d","h","f"].filter(k=>FB[k]).length;document.getElementById("fb-ok").textContent=n===3?"Thank you! That really helps.":n?"Thanks! "+(3-n)+" more tap"+(3-n>1?"s":"")+" if you have a second.":""}
+ function later(ms){clearTimeout(tm);tm=setTimeout(flush,ms)}
+ function flush(){clearTimeout(tm);const key=JSON.stringify(FB);if(key===sent||!(FB.d||FB.h||FB.f||FB.n))return;sent=key;
+  const c=window.FBCFG||{},w=(c.who&&c.who())||{},d={stage:c.stage||"Feedback",name:w.name||"",email:w.email||"",score:(document.getElementById("r-pct")||{}).textContent||"",
+   med:FB.d?"Difficulty: "+FB.d:"",goal:FB.h?"Most helpful now: "+FB.h:"",role:[FB.f?"Found us via: "+FB.f:"",FB.n?"Note: "+FB.n:""].filter(Boolean).join(" | "),src:(c.src&&c.src())||"",interest:"Billing (CPB)"};
+  const b=new URLSearchParams();for(const k in IDS){if(d[k])b.append(IDS[k],String(d[k]).slice(0,500))}
+  try{fetch(URL_,{method:"POST",mode:"no-cors",body:b,keepalive:true}).catch(()=>{})}catch(e){}
+  try{gtag("event","feedback_given",{page:c.stage||""})}catch(e){}}
+ addEventListener("pagehide",flush);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush()});
+})();
 </script>
 </body>
 </html>

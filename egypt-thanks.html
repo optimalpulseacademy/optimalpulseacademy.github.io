@@ -11,6 +11,8 @@
   gtag('js', new Date());
 </script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NL64JJQ8"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18596217219"></script>
+<script>gtag('config','AW-18596217219',{allow_ad_personalization_signals:false});</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -214,7 +216,7 @@ var tries=0;
 function check(){tries++;
 fetch(API+'?a=status&o='+encodeURIComponent(o)+'&s='+encodeURIComponent(s)).then(function(r){return r.json()}).then(function(d){
 var st=d&&d.st;
-if(st==='paid'){show('ty-paid','Payment confirmed','Order '+o);try{gtag('event','egypt_paid')}catch(e){}return}
+if(st==='paid'){show('ty-paid','Payment confirmed','Order '+o);try{gtag('event','egypt_paid')}catch(e){}try{var k='opa_conv_'+o;if(!localStorage.getItem(k)){var v=parseFloat(sessionStorage.getItem('opa_val'))||1;gtag('event','conversion',{send_to:'AW-18596217219/j2_MCJT748MdEIODr6NF',value:v,currency:'EGP',transaction_id:o});localStorage.setItem(k,'1')}}catch(e){}return}
 if(st==='expired'||st==='unknown'){show('ty-no','Payment not completed','');return}
 if(tries<4){setTimeout(check,5000)}else{show('ty-wait','Almost there','')}
 }).catch(function(){if(tries<4){setTimeout(check,5000)}else{show('ty-wait','Almost there','')}})}

@@ -393,7 +393,7 @@ if(!document.getElementById('f-cons').checked)return err('Please tick the agreem
 var btn=document.getElementById('f-btn');btn.disabled=true;btn.textContent='Please wait…';
 var body=new URLSearchParams({name:name,email:email,items:items.join(','),gov:pr?gov:'',consent:'yes',website:document.getElementById('f-web').value,src:SRC});
 fetch(API,{method:'POST',body:body}).then(function(r){return r.json()}).then(function(d){
-if(d&&d.ok&&d.url){var u=null;try{u=new URL(d.url)}catch(e){}if(u&&u.protocol==='https:'&&(u.hostname==='xpay.app'||u.hostname.slice(-9)==='.xpay.app')){btn.textContent='Opening secure payment…';try{gtag('event','egypt_checkout')}catch(e){}location.href=d.url;return}}
+if(d&&d.ok&&d.url){var u=null;try{u=new URL(d.url)}catch(e){}if(u&&u.protocol==='https:'&&(u.hostname==='xpay.app'||u.hostname.slice(-9)==='.xpay.app')){btn.textContent='Opening secure payment…';try{gtag('event','egypt_checkout')}catch(e){}try{sessionStorage.setItem('opa_val',String(boxes.filter(function(b){return b.checked}).reduce(function(a,b){return a+(parseFloat(b.dataset.p)||0)},0)))}catch(e){}location.href=d.url;return}}
 if(d&&d.ok&&d.print){f.hidden=true;document.getElementById('f-id').textContent=d.id||'';document.getElementById('f-ok').hidden=false;try{gtag('event','egypt_order_print')}catch(e){}return}
 if(d&&d.ok){d={err:'pay'}}
 var m={limit:'You have reached today\'s order limit. Please try again tomorrow or email us.',gov:'Please choose your governorate for delivery.',invalid:'Please check your details and try again.',pay:'The payment page could not open right now. Please try again in a few minutes, or email info@optimalpulseacademy.com.'}[d&&d.err]||'Something went wrong. Please try again, or email info@optimalpulseacademy.com.';

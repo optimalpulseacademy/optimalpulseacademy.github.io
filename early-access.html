@@ -92,7 +92,7 @@ fetch(API+'?a=eb&t='+t,{referrerPolicy:'no-referrer'}).then(function(r){return r
  $('lead').textContent='Choose a package and pay by card. Your price is shown next to each option.';
  d.opts.forEach(function(o){
   var l=document.createElement('label');l.className='opt';
-  var i=document.createElement('input');i.type='radio';i.name='pkg';i.value=o.k;if(o.k===d.pkg)i.checked=true;if(o.print)i.dataset.print='1';
+  var i=document.createElement('input');i.type='radio';i.name='pkg';i.value=o.k;if(o.k===d.pkg)i.checked=true;if(o.print)i.dataset.print='1';i.dataset.p=o.price;
   var s=document.createElement('span');s.textContent=(LABEL[o.k]||[o.name])[0];var e=document.createElement('em');e.textContent=(LABEL[o.k]||['',''])[1];s.appendChild(e);
   var b=document.createElement('strong');b.textContent=fmt(o.price);
   l.appendChild(i);l.appendChild(s);l.appendChild(b);$('opts').appendChild(l);
@@ -112,7 +112,7 @@ $('form').addEventListener('submit',function(ev){
  if(!$('cons').checked)return err('Please tick the box to agree to the Terms and Refund policy.');
  $('btn').disabled=true;$('btn').textContent='Opening the secure payment page…';
  fetch(API,{method:'POST',body:new URLSearchParams({eb:t,items:c.value,gov:p?g:'',consent:'yes'}),referrerPolicy:'no-referrer'}).then(function(r){return r.json()}).then(function(d){
-  if(d.ok&&/^https:\/\//.test(d.url)){location.href=d.url;return}
+  if(d.ok&&/^https:\/\//.test(d.url)){try{sessionStorage.setItem('opa_val',String(c.dataset.p||''))}catch(e){}location.href=d.url;return}
   var m={used:'This link has already been used for a completed payment.',ended:'Early access has ended.',gov:'Please choose your governorate for delivery.',limit:'We are getting many orders right now. Please try again in an hour.',pay:'The payment page could not open. Please try again in a few minutes.'}[d.err]||'Something went wrong. Please reload the page and try again.';
   err(m);$('btn').disabled=false;$('btn').textContent='Continue to payment';
  }).catch(function(){err('Connection problem. Please try again.');$('btn').disabled=false;$('btn').textContent='Continue to payment'});

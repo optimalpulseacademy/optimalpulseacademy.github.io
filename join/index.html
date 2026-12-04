@@ -284,10 +284,10 @@ kbd{font:600 .72rem var(--mono);border:1px solid var(--line);border-bottom-width
 <main id="v-intro">
   <section class="hero gutter"><div class="inner">
     <div>
-      <span class="eyebrow">Waitlist · Early access from December 5 · Course opens December 28</span>
+      <span class="eyebrow">Waitlist · Early access open now · Course opens to everyone December 28</span>
       <h1 style="margin-top:10px">Are you ready to work in <span>US medical billing?</span></h1>
       <p class="lead">30 free questions in the style of the CPB (Certified Professional Biller) exam. Instant score by exam area, an explanation for every answer and a study plan built from your results. Free.</p>
-      <p class="small" style="margin-top:2px;color:var(--on-navy-muted)">Starting the check also saves your early-access spot for the course (from December 5).</p>
+      <p class="small" style="margin-top:2px;color:var(--on-navy-muted)">Starting the check also saves your early-access spot for the course (early access is open now).</p>
       <div class="cta">
         <a class="primary btnlink" href="#join" id="b-gojoin">Start my free check</a>
         <button class="ghost-navy" id="b-resume" hidden>Resume where I left off</button>
@@ -378,7 +378,7 @@ kbd{font:600 .72rem var(--mono);border:1px solid var(--line);border-bottom-width
     <div class="card step">
       <span class="stepno">You're on the waitlist</span>
       <h2>Here's what the course will teach you, step by step</h2>
-      <p class="small muted">Waitlist members get early access from December 5; the course opens to everyone on December 28. It starts from zero, so no billing background is needed. We'll email you when your early access opens.</p>
+      <p class="small muted">Early access is open now for waitlist members; the course opens to everyone on December 28. It starts from zero, so no billing background is needed. We'll email you your personal early-access link within 1 working day.</p>
       <ol class="plan modlist">
         <li><span><b>Modules 1A and 1B · Types of insurance.</b> Medicare, Medicaid, commercial plans, TRICARE and more, and which one pays first.</span></li>
         <li><span><b>Module 2 · Reimbursement and collections.</b> Allowed amounts, deductibles, coinsurance, write-offs and patient balances.</span></li>
@@ -466,7 +466,7 @@ kbd{font:600 .72rem var(--mono);border:1px solid var(--line);border-bottom-width
       <p class="small muted">Built from your 30 answers. Each area shows the course module that teaches it.</p>
       <ol class="plan" id="r-plan"></ol>
     </div>
-    <div class="card next full"><span class="eyebrow">You are on the waitlist</span><h2 style="font-size:1.35rem">Your early access opens December 5</h2><p class="saved" id="r-saved" style="color:var(--ink)"></p><div class="prod"><div><b>What happens next</b><span class="small" style="color:var(--on-navy-muted)">We'll email you on December 5 with the link and the option you picked. Nothing is charged until you decide to buy.</span></div><div><b>Until then</b><span class="small" style="color:var(--on-navy-muted)">Review every miss below and write the rule in your own words. The course modules shown next to each area teach it from the start.</span></div></div></div>
+    <div class="card next full"><span class="eyebrow">You are on the waitlist</span><h2 style="font-size:1.35rem">Your early access is open</h2><p class="saved" id="r-saved" style="color:var(--ink)"></p><div class="prod"><div><b>What happens next</b><span class="small" style="color:var(--on-navy-muted)">We'll email you your personal link for the option you picked within 1 working day. Nothing is charged until you decide to buy.</span></div><div><b>Until then</b><span class="small" style="color:var(--on-navy-muted)">Review every miss below and write the rule in your own words. The course modules shown next to each area teach it from the start.</span></div></div></div>
     <div class="card full">
       <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><h2 style="font-size:1.2rem">Answer review</h2>
         <div class="filters" id="filters"><button data-f="all" aria-pressed="true">All</button><button data-f="no" aria-pressed="false">Incorrect</button><button data-f="flag" aria-pressed="false">Flagged</button></div></div>
@@ -708,11 +708,11 @@ function finish(){clearInterval(tick);S.status="done";clear();
  else if(used/N<20)plan.push(`<b>Slow down a little.</b> You averaged ${Math.max(1,Math.round(used/N))} seconds a question. On exam day, read every case fully: you have about 1 minute 45 seconds for each question.`);
  else plan.push(`<b>Keep your pace.</b> At ${Math.round(used/N)} seconds a question you'd finish the real exam in time. Practice under the full 4-hour clock to build stamina.`);
  if(S.flag.some(Boolean))plan.push(`<b>Look at your flagged questions.</b> Use the Flagged filter below. They show where you were unsure, even when you guessed right.`);
- plan.push(`<b>Use the course for your weak areas.</b> Each area above shows the module that teaches it. Early access opens December 5 for waitlist members, and the course includes three full 135-question mocks.`);
+ plan.push(`<b>Use the course for your weak areas.</b> Each area above shows the module that teaches it. Early access is open now for waitlist members, and the course includes three full 135-question mocks.`);
  $("r-plan").innerHTML=plan.map(x=>`<li><span>${x}</span></li>`).join("");
  if(PROFILE){PROFILE.attempt=(PROFILE.attempt||0)+1;try{localStorage.setItem("opa-cpb-wait-profile",JSON.stringify(PROFILE))}catch(e){}
   send({stage:S.mode==="study"?"Finished (learning mode)":"Finished (timed)",score:pct,correct:c+"/"+N,time:fmt(used),areas:per.map(p=>AREAS[p.a]+" "+p.g+"/"+p.t).join("; ")});
-  $("r-saved").textContent=`Your spot is saved, ${PROFILE.name.split(" ")[0]}. Option you picked: ${PROFILE.pkg}. We will email ${PROFILE.email} on launch day.`}
+  $("r-saved").textContent=`Your spot is saved, ${PROFILE.name.split(" ")[0]}. Option you picked: ${PROFILE.pkg}. We will email ${PROFILE.email} within 1 working day.`}
  S.right=right;S.pct=pct;filter="all";document.querySelectorAll("#filters button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f==="all"));renderReview()}
 function renderReview(){const L="ABCD";
  $("r-review").innerHTML=Q.map((q,i)=>{const ok=S.right[i],o=shown(i),ya=S.ans[i],ci=S.order[i].indexOf(q.k);

@@ -417,6 +417,7 @@ h.querySelectorAll('.opa-menu a').forEach(function(a){a.addEventListener('click'
         <label class="pkg unsure"><input type="radio" name="pkg" value="Not sure yet"><span class="pn">Not sure yet</span><span class="small muted">That's fine. You'll still get the exam and the launch news.</span></label>
       </div>
       <a class="btn-buy" id="buy-now" href="https://payhip.com/b/aD7tE" target="_blank" rel="noopener">Buy the course</a>
+      <p class="small" id="egp-note" hidden style="margin:4px 0 2px;padding:12px 14px;border:1px solid var(--line);border-radius:10px">Ordering in Egyptian pounds opens in a few days. Questions: <a href="mailto:info@optimalpulseacademy.com">info@optimalpulseacademy.com</a></p>
       <p class="small muted">Nothing is charged now. Already bought the study guide PDF? You can upgrade to the course + guide bundle within 7 days of your purchase and pay only the difference. If you buy the guide before launch, your 7 days start on the day the course opens.</p>
       </details>
       <label class="consent"><input type="checkbox" id="i-consent" required><span>Email me about the course launch. OptimalPulse Academy keeps your details private, never sells or shares them, and you can ask us to delete them at any time. <a href="https://optimalpulseacademy.com/privacy" target="_blank" rel="noopener">Privacy policy</a>.</span></label>
@@ -553,7 +554,6 @@ h.querySelectorAll('.opa-menu a').forEach(function(a){a.addEventListener('click'
     <div style="display:flex;flex-wrap:wrap;gap:10px">
       <button class="primary" id="sm-native">Share image</button>
       <a class="btnlink" id="sm-dl" download="us-medical-billing-check.png">Save image</a>
-      <a class="btnlink" id="sm-wa" target="_blank" rel="noopener" style="background:#1f8f4e;border-color:#1f8f4e">WhatsApp</a>
       <a class="btnlink" id="sm-li" target="_blank" rel="noopener" style="background:#0a66c2;border-color:#0a66c2">LinkedIn</a>
       <button id="sm-close">Close</button>
     </div>
@@ -669,7 +669,7 @@ function cur(){const v=$("i-country").value;return !v?"":(v==="Egypt"?"EGP":"USD
 function paintPrices(){const c=cur();if(!c){document.querySelectorAll("[data-p]").forEach(e=>{e.innerHTML='<span class="pwait">Choose your country above to see the price</span>'});document.querySelectorAll(".egonly").forEach(e=>{e.hidden=true;const i=e.querySelector("input");if(i.checked)i.checked=false});$("pricenote").textContent="Prices appear in your currency once you choose your country above.";return}
  document.querySelectorAll("[data-p]").forEach(e=>{const k=e.dataset.p,reg=PRICES[c][k],ear=EARLYP[c]&&EARLYP[c][k];if(EARLY&&ear){e.innerHTML='<s class="was" aria-label="Regular price '+reg+'">'+reg+'</s> '+ear+'<span class="eb">'+(c==="EGP"?"Early-bird prices until December 28. Regular prices from December 29.":"Early-bird prices with your waitlist coupon until December 28. Regular prices from December 29.")+'</span>'}else e.textContent=reg});
  document.querySelectorAll(".egonly").forEach(e=>{e.hidden=c!=="EGP";if(c!=="EGP"){const i=e.querySelector("input");if(i.checked)i.checked=false}});
- /* Egypt: order on WhatsApp until /egypt sells the course (then point to /egypt#order) */$("buy-now").href=c==="EGP"?"https://wa.me/201015550417":"https://payhip.com/b/aD7tE";$("buy-now").textContent=c==="EGP"?"Order the course on WhatsApp":"Buy the course";
+ /* Egypt: no button until the order script sells the course; show a note instead */$("buy-now").hidden=(c==="EGP");$("egp-note").hidden=(c!=="EGP");
  $("pricenote").textContent=(c==="EGP"?"Prices shown in Egyptian pounds for buyers in Egypt.":"Prices shown in US dollars for buyers outside Egypt.")+(EARLY?(c==="EGP"?" Early-bird prices until December 28. Regular prices from December 29.":" Early-bird prices with your waitlist coupon until December 28. Regular prices from December 29."):"");}
 $("i-country").addEventListener("change",paintPrices);
 (async function detect(){
@@ -809,7 +809,7 @@ function card(){const c=document.createElement("canvas");c.width=1080;c.height=1
  return c}
 function shareText(){return (S.pct>=60?`I scored ${S.pct}% on the free US Medical Billing Readiness Check from OptimalPulse Academy.`:`I just took the free US Medical Billing Readiness Check from OptimalPulse Academy.`)+` Try it: ${SHARE_URL}`}
 $("b-share").onclick=()=>{const c=card();const url=c.toDataURL("image/png");$("sm-img").src=url;$("sm-dl").href=url;
- $("sm-wa").href="https://wa.me/?text="+encodeURIComponent(shareText());
+
  $("sm-li").href="https://www.linkedin.com/sharing/share-offsite/?url="+encodeURIComponent(SHARE_URL);
  $("sm-native").hidden=!(navigator.canShare);
  $("sm-native").onclick=()=>c.toBlob(b=>{const f=new File([b],"us-medical-billing-check.png",{type:"image/png"});

@@ -91,6 +91,7 @@ a.btnlink{display:inline-block;text-decoration:none;font:600 .92rem var(--body);
 .pkg.unsure .pn{white-space:nowrap}
 .pricenote{font-size:.82rem;color:var(--muted)}
 .addon-guide{display:block;margin:8px 0 4px;font-size:.85rem;font-weight:600;color:var(--ink)}.addon-guide a{color:var(--teal);font-weight:800}
+.cpn{border:2px dashed var(--teal);border-radius:12px;padding:14px 16px;background:var(--surface);color:var(--ink);margin:14px 0 6px}.cpn p{margin:0 0 10px;line-height:1.5}.cpn .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;letter-spacing:.05em;background:var(--teal-soft);color:var(--ink);padding:2px 8px;border-radius:6px;white-space:nowrap}.cpn .cpy{margin-left:6px;font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--sunk);color:var(--ink);border-radius:8px;padding:3px 10px;cursor:pointer}.cpn .btn-buy{margin:8px 0 0}.cpn-sec{padding-top:18px}.cpn-sec .cpn{margin:0 auto;max-width:760px}
 .btn-buy{display:block;text-align:center;background:var(--navy,#0f2b46);color:#fff;font-weight:800;text-decoration:none;padding:12px 18px;border-radius:10px;margin:4px 0 2px}
 .pkg .pp .was{font-weight:600;font-size:.8em;color:var(--muted);text-decoration:line-through;text-decoration-thickness:2px;margin-right:6px}
 .pkg .pp .pwait{display:block;font-family:var(--body,inherit);font-weight:500;font-size:.82rem;color:var(--muted);font-style:italic}
@@ -356,7 +357,7 @@ h.querySelectorAll('.opa-menu a').forEach(function(a){a.addEventListener('click'
       <span class="eyebrow">Waitlist · The course is open now · Early-bird price until December 28</span>
       <h1 style="margin-top:10px">Are you ready to work in <span>US medical billing?</span></h1>
       <p class="lead">30 free questions in the style of the CPB (Certified Professional Biller) exam. Instant score by exam area, an explanation for every answer and a study plan built from your results. Free.</p>
-      <p class="small" style="margin-top:2px;color:var(--on-navy-muted)">Starting the check also adds you to the waitlist, and we email you your early-bird coupon.</p>
+      <p class="small" id="cpn-line" style="margin-top:2px;color:var(--on-navy-muted)">Start the check to join the waitlist and see your early-bird coupon right away.</p>
       <div class="cta">
         <a class="primary btnlink" href="#join" id="b-gojoin">Start my free check</a>
         <button class="ghost-navy" id="b-resume" hidden>Resume where I left off</button>
@@ -436,6 +437,7 @@ h.querySelectorAll('.opa-menu a').forEach(function(a){a.addEventListener('click'
       <span class="stepno">You're on the waitlist</span>
       <h2 id="c-hi">Your spot is saved.</h2>
       <p class="small muted">Now choose how you'd like to try the 30 questions. There's no wrong choice, and you can come back any time.</p>
+      <div class="cpn" data-cpn hidden></div>
       <div class="pkgs paths">
         <button type="button" class="pkg pathbtn" id="p-timed"><span class="pn">Timed check</span><span class="small muted">55 minutes, like exam day. A full score report at the end.</span><span class="chip area" style="align-self:flex-start">Some billing experience</span></button>
         <button type="button" class="pkg pathbtn" id="p-learn"><span class="tag">Recommended for beginners</span><span class="pn">Learning mode</span><span class="small muted">No timer. After each answer you see why it's right, like a mini lesson from the course.</span><span class="chip area" style="align-self:flex-start">New or a little experience</span></button>
@@ -450,6 +452,7 @@ h.querySelectorAll('.opa-menu a').forEach(function(a){a.addEventListener('click'
       <span class="stepno">You're on the waitlist</span>
       <h2>Here's what the course will teach you, step by step</h2>
       <p class="small muted">The course is open now, with the early-bird price for waitlist members until December 28. It starts from zero, so no billing background is needed. We'll email you your personal early-access link within 1 working day.</p>
+      <div class="cpn" data-cpn hidden></div>
       <ol class="plan modlist">
         <li><span><b>Modules 1A and 1B · Types of insurance.</b> Medicare, Medicaid, commercial plans, TRICARE and more, and which one pays first.</span></li>
         <li><span><b>Module 2 · Reimbursement and collections.</b> Allowed amounts, deductibles, coinsurance, write-offs and patient balances.</span></li>
@@ -514,6 +517,7 @@ h.querySelectorAll('.opa-menu a').forEach(function(a){a.addEventListener('click'
       <div class="acts"><button class="primary" id="b-share">Share my score</button><button class="ghost-navy" id="b-again">Retake with new answer order</button></div>
     </div>
   </div></section>
+  <section class="gutter cpn-sec"><div class="inner"><div class="cpn" data-cpn hidden></div></div></section>
   <section class="stats gutter"><div class="inner">
     <div class="card stat"><b id="s-c">0/20</b><span>correct answers</span></div>
     <div class="card stat"><b id="s-t">0:00</b><span>time used of 55:00</span></div>
@@ -705,7 +709,20 @@ $("p-timed").onclick=()=>start("exam");
 $("p-learn").onclick=()=>start("study");
 $("s-learn").onclick=()=>start("study");
 $("p-skip").onclick=()=>{send({stage:"Skipped exam"});view("skip")};
-const _view=view;view=function(v){if(v==="choose"&&PROFILE)$("c-hi").textContent=`Your spot is saved, ${PROFILE.name.split(" ")[0]}.`;_view(v)};
+const _view=view;view=function(v){if(v==="choose"&&PROFILE)$("c-hi").textContent=`Your spot is saved, ${PROFILE.name.split(" ")[0]}.`;_view(v);paintCoupon()};
+/* Early-bird coupon box (until Dec 28, 2026 23:59 Cairo). Hidden from Dec 29 00:00 Cairo, together with the intro line. */
+const CPN_END=Date.parse("2026-12-29T00:00:00+02:00");
+function cpnOn(){return Date.now()<CPN_END}
+function paintCoupon(){const on=cpnOn(),c=(PROFILE&&PROFILE.country)||$("i-country").value||"";
+ document.querySelectorAll("[data-cpn]").forEach(b=>{if(!on||!c){b.hidden=true;b.innerHTML="";return}
+  let h;const buy='<a class="btn-buy" href="https://payhip.com/b/aD7tE" target="_blank" rel="noopener">Buy the course</a>';
+  if(c==="Egypt"){h='<p><b>Early-bird price in Egypt:</b> the course is 2,799 EGP until December 28. No code needed.</p><p class="small muted" style="margin:0">Ordering in Egyptian pounds opens in a few days. Questions: <a href="mailto:info@optimalpulseacademy.com">info@optimalpulseacademy.com</a></p>'}
+  else if(c==="India"||c==="Pakistan"){h='<p>Your early-bird coupon: <span class="code">INPK-EARLY</span><button type="button" class="cpy" data-code="INPK-EARLY">Copy</button><br>The course is $55.99 instead of $119 until December 28 (regional price for India and Pakistan).</p>'+buy}
+  else{h='<p>Your early-bird coupon: <span class="code">EARLYBIRD28</span><button type="button" class="cpy" data-code="EARLYBIRD28">Copy</button><br>The course is $74.99 instead of $119 until December 28.</p>'+buy}
+  b.innerHTML=h;b.hidden=false});
+ const l=$("cpn-line");if(l)l.hidden=!on}
+document.addEventListener("click",e=>{const x=e.target.closest(".cpy");if(!x)return;try{navigator.clipboard.writeText(x.dataset.code).then(()=>{x.textContent="Copied"},()=>{})}catch(err){}});
+paintCoupon();
 /* intro mix bar */
 (function(){const c=AREAS.map((_,i)=>Q.filter(q=>q.a===i).length);
  $("mix").innerHTML=c.map((n,i)=>`<i style="flex:${n};background:${COL[i]}" title="${AREAS[i]}: ${n}"></i>`).join("");

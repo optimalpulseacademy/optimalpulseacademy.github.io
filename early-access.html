@@ -58,7 +58,7 @@ button:disabled{opacity:.6;cursor:default}
 </div>
 
 <form id="form" class="card" hidden novalidate>
-<div class="gift"><span aria-hidden="true">🎁</span><div><b>13 months of access</b> instead of 12, as a thank-you for joining early. This link is for you only and works until <b>December 27</b>.</div></div>
+<div class="gift"><span aria-hidden="true">🎁</span><div><b>13 months of access</b> instead of 12, as a thank-you for joining early. This link is for you only and works until <b>December 28</b>.</div></div>
 <fieldset><legend>Choose your package</legend><div id="opts"></div></fieldset>
 <label class="f" id="gov-wrap" hidden>Governorate (for delivery of the printed book)
 <select id="gov"><option value="">Choose your governorate</option></select></label>
@@ -84,7 +84,7 @@ var info=null;
 fetch(API+'?a=eb&t='+t,{referrerPolicy:'no-referrer'}).then(function(r){return r.json()}).then(function(d){
  if(!d.ok){
   if(d.err==='used')return bad('You already have the course','This link has been used for a completed payment. Check your email for the course code and sign-in steps.');
-  if(d.err==='ended')return bad('Early access has ended','Personal links worked until December 27. The course is now available on our website.');
+  if(d.err==='ended')return bad('Early access has ended','Personal links worked until December 28. The course is now available on our website.');
   return bad('We could not open this link','Please open the link exactly as it is in your invitation email.');
  }
  info=d;

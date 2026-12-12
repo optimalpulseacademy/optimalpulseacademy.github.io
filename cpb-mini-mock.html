@@ -415,9 +415,9 @@ h.querySelectorAll('.opa-menu a').forEach(function(a){a.addEventListener('click'
       <h2 style="font-size:1.35rem">Take the full-length version</h2>
       <div class="prod">
         <div><b>CPB Question Bank</b><span class="small muted">3 full mock exams of 135 questions and 4 hours each, scored by area, with a reason and source for every answer. Also included in the course.</span></div>
-        <div><b>CPB Exam Prep Course</b><span class="small muted">Ten modules from zero, with job labs on real billing documents. The 3 mock exams are included. Early access is open for the waitlist.</span></div>
+        <div><b>CPB Exam Prep Course</b><span class="small muted">Ten modules from zero, with job labs on real billing documents. The 3 mock exams are included.<span data-sw="2026-12-29" data-sv="before"> <a href="/join?src=minimock">Get your early-bird coupon</a>.</span></span></div>
       </div>
-      <p class="small muted">Join the waitlist for early access: <a href="/join?src=minimock">optimalpulseacademy.com/join</a></p>
+      <p class="small muted" data-sw="2026-12-29" data-sv="before"><a href="/join?src=minimock">Get your early-bird coupon</a></p>
     </div>
     <div class="card full">
       <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><h2 style="font-size:1.2rem">Answer review</h2>
@@ -553,7 +553,7 @@ $("mm-form").addEventListener("submit",async e=>{e.preventDefault();
  try{const r=await fetch("https://learn.optimalpulseacademy.com/api/mm-report",{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({name,email,consent:true,areas:MM.per.map(p=>({g:p.g,t:p.t})),secs:MM.used})});const d=await r.json();ok=!!d.ok;msg=d.msg||""}catch(x){}
  try{gtag("event","generate_lead",{form:"minimock_results"});gtag("event","conversion",{send_to:"AW-18596217219/Xv9LCOr05r8dEIODr6NF"})}catch(x){}
  $("mm-form").hidden=true;$("mm-ok").hidden=false;
- $("mm-ok").textContent=ok?`Sent to ${email}. Check your inbox (and spam) in a minute. You're also on the early-access list for the course.`:(msg||"We saved your details, but couldn't send the email just now. We'll send your plan by email soon.")+" You're on the early-access list for the course.";
+ $("mm-ok").textContent=ok?`Sent to ${email}. Check your inbox (and spam) in a minute. `+(Date.now()<Date.parse('2026-12-29T00:00:00+02:00')?' Get your early-bird coupon: optimalpulseacademy.com/join':''):(msg||"We saved your details, but couldn't send the email just now. We'll send your plan by email soon.")+" You're on the early-access list for the course.";
 });
 /* results */
 function finish(){clearInterval(tick);S.status="done";clear();
@@ -624,5 +624,6 @@ window.FBCFG={stage:"Feedback (Mini-mock)",who:()=>{const e=document.getElementB
  addEventListener("pagehide",flush);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush()});
 })();
 </script>
+<script>(function(){try{if(Date.now()>=Date.parse("2026-12-29T00:00:00+02:00")){document.querySelectorAll("[data-sw=\"2026-12-29\"]").forEach(function(e){e.hidden=e.getAttribute("data-sv")==="before"})}}catch(e){}})();</script>
 </body>
 </html>

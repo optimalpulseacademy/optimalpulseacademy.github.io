@@ -81,6 +81,7 @@ input.t,select.t{width:100%;padding:11px 12px;border:1.5px solid var(--line);bor
 footer{background:#0f2b46;color:#c9d6e2;font-size:14px;padding:30px 0}footer a{color:#fff}
 @media (max-width:860px){.hero .grid,.who{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.mods{grid-template-columns:1fr}h1{font-size:40px}}
 @media (max-width:560px){.cards{grid-template-columns:1fr}h1{font-size:34px}section{padding:48px 0}}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -157,11 +158,11 @@ h.querySelectorAll('.opa-menu a').forEach(function(a){a.addEventListener('click'
 <main>
 <section class="hero"><div class="wrap grid">
 <div>
-<p class="eyebrow">New course · early-bird month</p>
+<p class="eyebrow">New course<span data-sw="2027-01-10" data-sv="before"> · early-bird month</span></p>
 <h1>Credential Ready</h1>
 <p class="lead">A job-readiness course for entry-level credentialing roles. Learn provider credentialing and payer enrollment the way the job is done: CAQH, Medicare PECOS and the CMS-855 forms, Medicaid, commercial payers, contracting and follow-up.</p>
-<div class="price"><b>$89</b><s>$149</s><span>Early-bird price until January 9, 2027</span></div>
-<p class="small" style="margin:8px 0 16px"><a href="/egypt">In Egypt: 2,999 EGP until January 9, 2027</a></p>
+<div class="price" data-sw="2027-01-10" data-sv="before"><b>$89</b><s>$149</s><span>Early-bird price until January 9, 2027</span></div><div class="price" data-sw="2027-01-10" data-sv="after" hidden><b>$149</b></div>
+<p class="small" style="margin:8px 0 16px"><a href="/egypt"><span data-sw="2027-01-10" data-sv="before">In Egypt: 2,999 EGP until January 9, 2027</span><span data-sw="2027-01-10" data-sv="after" hidden>In Egypt: 3,999 EGP</span></a></p>
 <div class="btns"><a class="btn btn-main" id="buy1" href="https://payhip.com/b/Ek0zj">Get the course</a><a class="btn btn-line" href="#check">Take the free readiness check</a></div>
 <p class="small" style="margin-top:14px">Self-paced · narrated lessons · phone, tablet or computer · 1 year of access</p>
 </div>
@@ -228,7 +229,7 @@ h.querySelectorAll('.opa-menu a').forEach(function(a){a.addEventListener('click'
 <div id="v-q" hidden><div class="prog"><i id="c-bar"></i></div><p class="small" id="c-num"></p><p class="q" id="c-q"></p><div id="c-opts"></div>
 <div class="row"><span class="small">Pick an answer to continue.</span><button class="btn btn-line" id="c-next" disabled>Next</button></div></div>
 <div id="v-r" hidden><p class="small">Your result</p><p class="score" id="r-score"></p><p id="r-msg"></p>
-<div class="btns" style="margin:14px 0"><a class="btn btn-main" id="buy2" href="https://payhip.com/b/Ek0zj">Get the course: $89 this month</a></div>
+<div class="btns" style="margin:14px 0"><a class="btn btn-main" id="buy2" href="https://payhip.com/b/Ek0zj">Get the course<span data-sw="2027-01-10" data-sv="before">: $89 this month</span><span data-sw="2027-01-10" data-sv="after" hidden>: $149</span></a></div>
 <h3 style="margin-top:22px">Every answer explained</h3><div id="r-rev"></div></div>
 </div></div></section>
 
@@ -237,7 +238,7 @@ h.querySelectorAll('.opa-menu a').forEach(function(a){a.addEventListener('click'
 <details><summary>Is this a certification?</summary><p>No. You get a certificate of completion from OptimalPulse Academy. Professional certifications such as NAMSS CPCS or CPES need work experience first; the course ends with a roadmap toward them.</p></details>
 <details><summary>Do I need a medical background?</summary><p>No. The course starts from zero and explains every term. A medical or billing background helps, but it isn't required.</p></details>
 <details><summary>How long do I have access?</summary><p>1 year from your purchase date, on up to 3 devices or browsers.</p></details>
-<details><summary>Is the guide included?</summary><p>Yes. The Complete Guide to Provider Credentialing (Edition 4 PDF, 82 pages) and the Credentialing Toolkit (PDF + tracker workbook) come with the course. If you already bought the guide, check your email for a code worth $20 off.</p></details>
+<details><summary>Is the guide included?</summary><p>Yes. The Complete Guide to Provider Credentialing (Edition 4 PDF, 82 pages) and the Credentialing Toolkit (PDF + tracker workbook) come with the course.<span data-sw="2027-01-10" data-sv="before"> If you already bought the guide, check your email for a code worth $20 off.</span></p></details>
 <details><summary>Is the instructor a real person?</summary><p>The lessons are written and reviewed by OptimalPulse Academy; the instructor's voice is AI narration. You can listen or read.</p></details>
 <details><summary>What is the refund policy?</summary><p>Full refund within 7 days if your access key was never linked. Once the course is opened, sales are final, unless an access problem on our side isn't fixed within 3 business days.</p></details>
 <details><summary>I studied with the CPB Exam Prep Course. Is there a discount?</summary><p>Yes. CPB students get 30% off. Email info@optimalpulseacademy.com for your code.</p></details>
@@ -245,7 +246,7 @@ h.querySelectorAll('.opa-menu a').forEach(function(a){a.addEventListener('click'
 
 <section class="final"><div class="wrap">
 <h2>Start your credentialing career</h2>
-<p>Early-bird price $89 until January 9, 2027. Then $149.</p>
+<p data-sw="2027-01-10" data-sv="before">Early-bird price $89 until January 9, 2027. Then $149.</p><p data-sw="2027-01-10" data-sv="after" hidden>Price: $149.</p>
 <div class="btns" style="justify-content:center"><a class="btn btn-main" id="buy3" href="https://payhip.com/b/Ek0zj">Get the course</a></div>
 <p class="small" style="color:#d8d5f5;margin-top:10px">Prefer Gumroad? <a id="buy4" style="color:#fff" href="https://optimalpulse.gumroad.com/l/credential-ready?utm_source=site&amp;utm_campaign=credential-ready">Buy the same course on Gumroad</a>.</p>
 <p class="small" style="color:#d8d5f5;margin-top:16px">Built by a US medical biller with nearly 5 years of hands-on experience and an AAPC coding certification (CPC). Independent training, not affiliated with or endorsed by NAMSS, AAPC, CAQH or CMS. Completing the course does not guarantee employment.</p>
@@ -322,5 +323,6 @@ function finish(){const ok=Q.filter((q,k)=>ans[k]===q[2]).length,pct=Math.round(
 })();
 </script>
 
+<script>(function(){try{if(Date.now()>=Date.parse("2027-01-10T00:00:00+02:00")){document.querySelectorAll("[data-sw=\"2027-01-10\"]").forEach(function(e){e.hidden=e.getAttribute("data-sv")==="before"})}}catch(e){}})();</script>
 </body>
 </html>

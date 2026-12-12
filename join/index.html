@@ -419,10 +419,9 @@ h.querySelectorAll('.opa-menu a').forEach(function(a){a.addEventListener('click'
         <label class="pkg egonly"><span class="tag" style="background:var(--teal-soft);color:var(--teal)">Egypt only</span><input type="radio" name="pkg" value="Course + printed guide (Egypt)"><span class="pn">Course + printed study guide</span><span class="pp" data-p="printed"></span><ul><li>Everything in the course</li><li>Printed From Zero to CPB book</li><li>Delivery anywhere in Egypt included</li><li>3 mock exams included</li><li>Your own practice EHR</li></ul></label>
         <label class="pkg unsure"><input type="radio" name="pkg" value="Not sure yet"><span class="pn">Not sure yet</span><span class="small muted">That's fine. You'll still get the exam and the launch news.</span></label>
       </div>
-      <p class="small muted" style="margin:8px 0 0">Nothing is charged now.</p>
       <a class="btn-buy" id="buy-now" href="https://payhip.com/b/aD7tE" target="_blank" rel="noopener">Buy the course on Payhip ↗</a>
       <a class="btn-buy" id="egp-buy" href="/egypt#order" hidden>Order in Egyptian pounds</a>
-      <p class="small muted" id="buy-note"><span data-sw="2026-12-29" data-sv="before">Opens the course on Payhip. You pay there and enter your early-bird coupon at checkout.</span><span data-sw="2026-12-29" data-sv="after" hidden>Opens the course on Payhip. You pay there.</span></p>
+      <p class="small muted" id="buy-note">Opens the course on Payhip. You pay there and enter your early-bird coupon at checkout.</p>
       <p class="small muted">Already bought the study guide PDF? You can upgrade to the course + guide bundle within 7 days of your purchase and pay only the difference.</p>
       </details>
       <label class="consent"><input type="checkbox" id="i-consent" required><span>Email me about the course launch. OptimalPulse Academy keeps your details private, never sells or shares them, and you can ask us to delete them at any time. <a href="https://optimalpulseacademy.com/privacy" target="_blank" rel="noopener">Privacy policy</a>.</span></label>
@@ -680,9 +679,15 @@ function paintPrices(){const c=cur();if(!c){document.querySelectorAll("[data-p]"
  /* Early bird (to Dec 28, Cairo): USD hides course + guide and shows the $9.99 guide add-on; from Dec 29 both switch back automatically */const ebUSD=EARLY&&c==="USD";$("pkg-bundle").hidden=ebUSD;$("addon-guide").hidden=!ebUSD;if(ebUSD){const bi=$("pkg-bundle").querySelector("input");if(bi.checked)bi.checked=false}
  document.querySelectorAll(".egonly").forEach(e=>{e.hidden=c!=="EGP";if(c!=="EGP"){const i=e.querySelector("input");if(i.checked)i.checked=false}});
  /* Egypt: study guide + 3 mocks cannot be ordered in EGP, so it is hidden for Egypt */$("pkg-guidemock").hidden=(c==="EGP");if(c==="EGP"){const gi=$("pkg-guidemock").querySelector("input");if(gi.checked)gi.checked=false}
- /* Egypt: no button until the order script sells the course; show a note instead */$("both-note").hidden=(c!=="USD"||RG||DETECTED==="IN"||DETECTED==="PK");$("buy-now").hidden=(c==="EGP");$("buy-note").hidden=(c==="EGP");$("egp-buy").hidden=(c!=="EGP");
+ /* Egypt: no button until the order script sells the course; show a note instead */$("both-note").hidden=(c!=="USD"||RG||DETECTED==="IN"||DETECTED==="PK");$("buy-now").hidden=(c==="EGP");$("buy-note").hidden=(c==="EGP");try{paintBuy()}catch(e){}$("egp-buy").hidden=(c!=="EGP");
  $("pricenote").textContent=(c==="EGP"?"Prices shown in Egyptian pounds for buyers in Egypt.":"Prices shown in US dollars for buyers outside Egypt.")+(EARLY?(c==="EGP"?" Early-bird prices until December 28. Regular prices from December 29.":" Early-bird prices with the early-bird coupon you get when you start the free check, until December 28. Regular prices from December 29."):"");}
 $("i-country").addEventListener("change",paintPrices);
+/* Buy button follows the option picked (Payhip product per option); course alone when nothing or "Not sure yet" is picked */
+const BUY={"Study guide PDF":["HLIhB","Buy the study guide on Payhip ↗",0,"the study guide"],"Study guide + 3 mocks":["SNPYC","Buy the study guide + 3 mocks on Payhip ↗",0,"the study guide + 3 mocks"],"Course":["aD7tE","Buy the course on Payhip ↗",1,"the course"],"Course + guide PDF":["zBrjw","Buy the course + study guide on Payhip ↗",1,"the course + study guide"]};
+function paintBuy(){const r=document.querySelector('input[name="pkg"]:checked');const b=BUY[r&&r.value]||BUY["Course"];const a=$("buy-now");a.href="https://payhip.com/b/"+b[0];a.textContent=b[1];
+ $("buy-note").textContent=(b[2]&&EARLY)?"Opens "+b[3]+" on Payhip. You pay there and enter your early-bird coupon at checkout.":"Opens "+b[3]+" on Payhip. You pay there.";}
+document.querySelectorAll('input[name="pkg"]').forEach(r=>r.addEventListener("change",paintBuy));paintBuy();
+
 function openOpts(){if(location.hash==="#options"){$("pkg-box").open=true;setTimeout(()=>document.getElementById("options").scrollIntoView({block:"start"}),60)}}openOpts();window.addEventListener("hashchange",openOpts);
 (async function detect(){
  try{const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";if(tz==="Africa/Cairo")DETECTED="EG"}catch(e){}
@@ -878,6 +883,5 @@ window.FBCFG={stage:"Feedback (Readiness Check)",who:()=>PROFILE?{name:PROFILE.n
 })();
 </script>
 <script>(function(){try{if(Date.now()>=Date.parse("2027-01-10T00:00:00+02:00")){document.querySelectorAll("[data-sw=\"2027-01-10\"]").forEach(function(e){e.hidden=e.getAttribute("data-sv")==="before"})}}catch(e){}})();</script>
-<script>(function(){try{if(Date.now()>=Date.parse("2026-12-29T00:00:00+02:00")){document.querySelectorAll("[data-sw=\"2026-12-29\"]").forEach(function(e){e.hidden=e.getAttribute("data-sv")==="before"})}}catch(e){}})();</script>
 </body>
 </html>

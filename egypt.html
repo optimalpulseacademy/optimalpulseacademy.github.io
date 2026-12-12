@@ -146,6 +146,8 @@ footer p{margin:0 0 8px}footer a{color:#fff}
 .ar{font-family:'Noto Kufi Arabic',Inter,sans-serif;direction:rtl}
 .prod{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;margin-bottom:22px}
 .prod img{width:100%;height:auto;border-radius:5px;box-shadow:0 16px 34px rgba(15,43,70,.28)}
+.cpbtile{aspect-ratio:3/4;border-radius:8px;background:linear-gradient(160deg,#0f2b46 0%,#173b5c 100%);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;box-shadow:0 16px 34px rgba(15,43,70,.28);border-bottom:6px solid #3ccf8e}.cpbtile span{color:#3ccf8e;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}.cpbtile b{font-size:22px;line-height:1.15;margin:6px 0 10px}.cpbtile small{color:#c9d7e3;font-size:12px}
+@media (max-width:760px){.cpbtile{max-width:170px}}
 .prod h3{margin:0 0 6px;font-size:22px}.prod .for{margin:0 0 16px;color:var(--muted)}
 .eg-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .eg-opt{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--soft)}
@@ -215,6 +217,7 @@ fieldset{border:0;padding:0;margin:4px 0 14px}legend{font-weight:700;color:var(-
 @media (min-width:1300px){.hero .eg-burst{position:absolute;top:44px;right:-200px;margin:0}}
 nav a.home,nav a.cta{white-space:nowrap}@media (max-width:430px){.brand{font-size:13px;gap:6px}.brand img{width:26px;height:26px}nav{gap:12px!important}nav a.cta{padding:8px 11px;font-size:14px}nav a.home{font-size:14px}}
 </style>
+<style>/* phone: keep Home, Courses and Order now on one line */@media (max-width:480px){.bar .brand{font-size:0!important;gap:0!important}.bar .brand img{width:30px!important;height:30px!important}nav{gap:12px!important}nav a{font-size:14px}}</style>
 </head>
 <body>
 <header>
@@ -222,6 +225,7 @@ nav a.home,nav a.cta{white-space:nowrap}@media (max-width:430px){.brand{font-siz
 <a class="brand" href="/"><img src="/logo.png" alt="">OptimalPulse Academy</a>
 <nav>
 <a class="home" href="/">&larr; Home</a>
+<a href="/egypt#prices">Courses</a>
 <a class="hide-m" href="/egypt-terms">Terms</a>
 <a class="hide-m" href="/egypt-refund-policy">Refunds</a>
 <a class="cta" href="/egypt#order">Order now</a>
@@ -244,6 +248,19 @@ nav a.home,nav a.cta{white-space:nowrap}@media (max-width:430px){.brand{font-siz
 <p class="eyebrow">Prices in EGP</p>
 <h2>Choose your course or guide</h2>
 <p class="sub">All prices are in Egyptian pounds. Printed copies are delivered anywhere in Egypt, and the price already includes delivery. No extra charges.</p>
+<div class="prod" id="cpb-course">
+<div class="cpbtile" aria-hidden="true"><span>Online course</span><b>CPB Exam Prep Course</b><small>OptimalPulse Academy</small></div>
+<div>
+<span class="tag" style="position:static;display:inline-block;background:#3ccf8e;color:#0f2b46;font-weight:800;font-size:12px;padding:5px 11px;border-radius:999px;margin-bottom:10px">Open now &middot; Online course</span>
+<h3>CPB Exam Prep Course</h3>
+<p class="for">A self-paced online course that teaches US medical billing from zero to exam day: 10 modules, 73 short lessons, 422 practice questions with every answer explained, 53 job labs, 3 full timed mock exams and your own practice EHR. <a href="/join">See what the course covers</a>.</p>
+<div class="eg-opts">
+<div class="eg-opt"><span class="k">Course &middot; early-bird price until December 28</span><div class="price">2,799 <small>EGP</small></div><p>Then 3,450 EGP.</p></div>
+<div class="eg-opt"><span class="k">Course + From Zero to CPB&reg; (PDF)</span><div class="price">2,999 <small>EGP</small></div><p>Until December 28, then 3,699.99 EGP.</p></div>
+<div class="eg-opt"><span class="k">Course + printed From Zero to CPB&reg;</span><div class="price">3,250 <small>EGP</small></div><p>Delivery included. Until December 28, then 4,099.99 EGP.</p></div>
+</div>
+</div>
+</div>
 <div class="prod">
 <img src="/credential-ready/thumb.jpg" width="600" height="600" alt="Credential Ready course cover">
 <div>
@@ -326,6 +343,9 @@ nav a.home,nav a.cta{white-space:nowrap}@media (max-width:430px){.brand{font-siz
 <label>Email<input id="f-email" name="email" type="email" autocomplete="email" maxlength="120" required></label>
 </div>
 <fieldset><legend>What would you like?</legend>
+<label class="itm"><input type="checkbox" value="CPB_COURSE" data-p="2799"><span>CPB Exam Prep Course<em>Early-bird price until December 28, then 3,450 EGP</em></span><b>2,799 EGP</b></label>
+<label class="itm"><input type="checkbox" value="CPB_COURSE_PDF" data-p="2999"><span>CPB Exam Prep Course + From Zero to CPB&reg; (PDF)<em>Until December 28, then 3,699.99 EGP</em></span><b>2,999 EGP</b></label>
+<label class="itm"><input type="checkbox" value="CPB_COURSE_PRINT" data-p="3250" data-print><span>CPB Exam Prep Course + printed From Zero to CPB&reg;<em>Delivery included &middot; until December 28, then 4,099.99 EGP</em></span><b>3,250 EGP</b></label>
 <label class="itm"><input type="checkbox" value="CRED_COURSE" data-p="2999"><span>Credential Ready course (guide PDF + toolkit included)<em>Early-bird price until January 9, 2027</em></span><b>2,999 EGP</b></label>
 <label class="itm"><input type="checkbox" value="CPB_PDF" data-p="399.99"><span>From Zero to CPB&reg; &middot; PDF</span><b>399.99 EGP</b></label>
 <label class="itm"><input type="checkbox" value="CPB_PRINT" data-p="749.99" data-print><span>From Zero to CPB&reg; &middot; Printed</span><b>749.99 EGP</b></label>
@@ -344,7 +364,7 @@ nav a.home,nav a.cta{white-space:nowrap}@media (max-width:430px){.brand{font-siz
 <div class="secure"><span class="lk">🔒</span><div><b>Secured by XPay</b><span>Visa &middot; Mastercard &middot; you enter your card on XPay&#39;s payment page, so your card details never reach us.</span></div></div>
 <button class="btn btn-dark" id="f-btn" type="submit">Continue to payment</button>
 <p class="small">Your PDF is for your personal use and is stamped with your email.</p>
-<p class="small"><b>All sales are final</b>, except items that are not delivered or arrive damaged. See the <a href="/egypt-refund-policy" target="_blank">refund policy</a>.</p>
+<p class="small">Books and PDFs are final sale, except items not delivered or damaged. Courses: full refund within 7 days if never opened. See the <a href="/egypt-refund-policy" target="_blank">refund policy</a>.</p>
 </form>
 <div id="f-ok" class="ok" hidden role="status"><h3>Order received ✓</h3><p>Your order number is <b id="f-id"></b>. We have emailed you the next step. Please check your Spam folder too.</p></div>
 </div>

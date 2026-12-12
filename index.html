@@ -208,31 +208,85 @@ a.gumroad-button .gumroad-button-logo,a.gumroad-button span.logo-full{display:no
 .soon .btn-y{background:#ffb627;color:#0f2b46}
 .soon .small{font-size:14px;color:#c9d7e3;text-align:center}
 .soon .small a{color:#3ccf8e}
-@media (max-width:600px){.soon{padding:24px 20px}.soon h2{font-size:25px}.soon .go{width:100%}}
+.soon .pbox{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:14px 16px;max-width:330px;color:#fff;font-size:14.5px;line-height:1.45}.soon .pbox p{margin:0 0 6px;color:#dbe6ef}.soon .pbox p:last-child{margin:0}.soon .pbox .pb-main{font-size:30px;color:#fff;margin-bottom:4px}.soon .pbox b{color:#fff}
+.soon .btn-wl{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55)}
+@media (max-width:600px){.soon .pbox{max-width:none}.soon{padding:24px 20px}.soon h2{font-size:25px}.soon .go{width:100%}}
 nav a{white-space:nowrap}.brand{flex-shrink:0}@media (max-width:1360px){nav{gap:14px}nav a{font-size:14px}}@media (max-width:1060px){nav a.hide-m{display:none}nav a.aff{display:inline}}@media (max-width:440px){nav{gap:10px}nav a{font-size:13.5px}nav a.cta{padding:8px 11px}.brand img.lockup{height:auto;max-width:128px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","@id":"https://optimalpulseacademy.com/#org","name":"OptimalPulse Academy","url":"https://optimalpulseacademy.com/","logo":"https://optimalpulseacademy.com/logo-badge.png","image":"https://optimalpulseacademy.com/og-image.jpg","description":"US medical billing, coding and credentialing training: study guides, a free career roadmap and articles, built and reviewed by a US medical biller with nearly 5 years of hands-on experience and an AAPC coding certification (CPC).","email":"info@optimalpulseacademy.com","telephone":"+1-508-297-6202","address":{"@type":"PostalAddress","addressLocality":"Giza","addressCountry":"EG"},"sameAs":["https://www.facebook.com/profile.php?id=61596282907353","https://www.instagram.com/optimalpulseacademy/","https://www.linkedin.com/company/optimalpulse-academy","https://www.youtube.com/@OptimalPulseAcademy","https://www.pinterest.com/optimalpulseacademy/"]},{"@type":"WebSite","@id":"https://optimalpulseacademy.com/#website","url":"https://optimalpulseacademy.com/","name":"OptimalPulse Academy","publisher":{"@id":"https://optimalpulseacademy.com/#org"}}]}</script>
 </head>
 <body>
-<div class="ann">New: early access to our <b>CPB Exam Prep Course</b> is open now for waitlist members. <a href="/join">Join the waitlist for the early-bird price &rarr;</a></div>
-<header>
-<div class="wrap bar">
-<a class="brand" href="/"><img class="lockup" src="/logo-lockup-dark.png" alt="OptimalPulse Academy"></a>
-<nav>
-<a class="hide-m" href="/">Home</a>
-<a class="hide-m" href="/join">CPB course</a>
-<a class="hide-m" href="/cpb">CPB guide</a>
-<a class="hide-m" href="/credentialing">Credentialing guide</a>
-<style>@media (max-width:1500px){a.cr-nav{display:none}}</style><a class="hide-m cr-nav" href="/credential-ready/" style="white-space:nowrap">Credentialing course</a>
-<a class="hide-m" href="/roadmap">Roadmap</a>
-<a class="hide-m" href="/articles/">Articles</a>
-<a class="hide-m" href="/#about">About</a>
-<a class="hide-m" href="/egypt">🇪🇬 Egypt</a>
-<a class="hide-m aff" href="/affiliate" style="color:#3ccf8e">Earn 25%</a>
-<a class="cta" href="/#guides">Our guides</a>
-</nav>
+<div class="ann">The <b>CPB Exam Prep Course</b> is open now. Waitlist members get the early-bird price until December 28. <a href="https://payhip.com/b/aD7tE">Get the course &rarr;</a></div>
+<!-- OPA-MENU:START (one main menu for the whole site; edit here and re-run apply_menu.py) -->
+<style>
+.opa-h{position:sticky;top:0;z-index:60;background:#0f2b46;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.3}
+.opa-h *{box-sizing:border-box}
+.opa-bar{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:14px;height:66px;padding:0 max(20px,env(safe-area-inset-left,0px)) 0 max(20px,env(safe-area-inset-left,0px))}
+.opa-logo{flex:none;display:flex;align-items:center;margin-right:auto}
+.opa-logo img{height:40px;width:auto;display:block}
+.opa-menu{display:flex;align-items:center;gap:6px}
+.opa-g{position:relative}
+.opa-gb,.opa-l{display:flex;align-items:center;gap:6px;background:none;border:0;color:#fff;font:inherit;font-weight:600;font-size:15px;padding:10px 10px;border-radius:8px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.opa-gb:hover,.opa-l:hover,.opa-g.open>.opa-gb{background:rgba(255,255,255,.1)}
+.opa-gb .ch{font-size:11px;transition:transform .15s}
+.opa-g.open>.opa-gb .ch{transform:rotate(180deg)}
+.opa-l.earn{color:#3ccf8e}
+.opa-dd{display:none;position:absolute;top:calc(100% + 6px);left:0;min-width:270px;background:#fff;border-radius:12px;box-shadow:0 14px 40px rgba(15,43,70,.25);padding:8px}
+.opa-dd a{display:block;color:#0f2b46;text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px;white-space:normal}
+.opa-dd a:hover,.opa-dd a:focus{background:#e4f6f1}
+.opa-g.open>.opa-dd{display:block}
+.opa-cta{flex:none;background:#3ccf8e;color:#0f2b46;font-weight:800;font-size:15px;text-decoration:none;padding:10px 16px;border-radius:8px;white-space:nowrap}
+.opa-burger{display:none;flex:none;background:none;border:2px solid rgba(255,255,255,.35);color:#fff;font-size:20px;line-height:1;width:44px;height:40px;border-radius:8px;cursor:pointer}
+@media (max-width:980px){
+ .opa-bar{gap:10px}
+ .opa-burger{display:block}
+ .opa-menu{display:none;position:absolute;left:0;right:0;top:66px;flex-direction:column;align-items:stretch;gap:0;background:#0f2b46;border-top:1px solid rgba(255,255,255,.12);padding:8px 16px 18px;max-height:calc(100vh - 66px);overflow-y:auto;box-shadow:0 18px 30px rgba(0,0,0,.25)}
+ .opa-h.menu-open .opa-menu{display:flex}
+ .opa-gb,.opa-l{width:100%;justify-content:space-between;font-size:17px;padding:14px 8px;border-radius:0;border-bottom:1px solid rgba(255,255,255,.1)}
+ .opa-dd{position:static;box-shadow:none;background:rgba(255,255,255,.06);border-radius:10px;margin:6px 0 8px;min-width:0}
+ .opa-dd a{color:#fff;font-size:16px}
+ .opa-dd a:hover,.opa-dd a:focus{background:rgba(255,255,255,.1)}
+}
+@media (max-width:400px){.opa-logo img{height:34px}.opa-cta{font-size:14px;padding:9px 12px}.opa-bar{padding:0 14px}}
+</style>
+<div class="opa-h" id="opa-h" role="banner">
+<div class="opa-bar">
+<a class="opa-logo" href="/" aria-label="OptimalPulse Academy home"><img src="/logo-lockup-dark.png" alt="OptimalPulse Academy"></a>
+<div class="opa-menu" id="opa-menu" role="navigation" aria-label="Main menu">
+<div class="opa-g"><button type="button" class="opa-gb" aria-expanded="false">Courses <span class="ch" aria-hidden="true">&#9662;</span></button><div class="opa-dd">
+<a href="/join">CPB Exam Prep Course</a>
+<a href="/credential-ready/">Credential Ready (credentialing course)</a>
+</div></div>
+<div class="opa-g"><button type="button" class="opa-gb" aria-expanded="false">Guides <span class="ch" aria-hidden="true">&#9662;</span></button><div class="opa-dd">
+<a href="/cpb">From Zero to CPB&reg; study guide</a>
+<a href="/credentialing">Credentialing guide</a>
+<a href="/#guides">Billing + Credentialing bundle</a>
+<a href="/#planners">Work planners</a>
+</div></div>
+<div class="opa-g"><button type="button" class="opa-gb" aria-expanded="false">Free tools <span class="ch" aria-hidden="true">&#9662;</span></button><div class="opa-dd">
+<a href="/cpb-mini-mock">Free CPB mini mock</a>
+<a href="/roadmap">Career roadmap</a>
+<a href="/articles/">Articles</a>
+</div></div>
+<a class="opa-l" href="/egypt">&#127466;&#127468; Egypt</a>
+<a class="opa-l earn" href="/affiliate">Earn 25%</a>
 </div>
-</header>
+<a class="opa-cta" href="/join">Get the course</a>
+<button type="button" class="opa-burger" id="opa-burger" aria-expanded="false" aria-controls="opa-menu" aria-label="Open menu">&#9776;</button>
+</div>
+</div>
+<script>
+(function(){var h=document.getElementById('opa-h');if(!h)return;var b=document.getElementById('opa-burger');
+var gs=h.querySelectorAll('.opa-g');function closeAll(x){gs.forEach(function(g){if(g!==x){g.classList.remove('open');g.querySelector('.opa-gb').setAttribute('aria-expanded','false')}})}
+gs.forEach(function(g){var bt=g.querySelector('.opa-gb');bt.addEventListener('click',function(e){e.stopPropagation();var o=window.innerWidth>980?true:!g.classList.contains('open');closeAll(g);g.classList.toggle('open',o);bt.setAttribute('aria-expanded',o)});
+g.addEventListener('mouseenter',function(){if(window.innerWidth>980){closeAll(g);g.classList.add('open');g.querySelector('.opa-gb').setAttribute('aria-expanded','true')}});
+g.addEventListener('mouseleave',function(){if(window.innerWidth>980){g.classList.remove('open');g.querySelector('.opa-gb').setAttribute('aria-expanded','false')}})});
+b.addEventListener('click',function(e){e.stopPropagation();var o=!h.classList.contains('menu-open');h.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o);b.innerHTML=o?'&#10005;':'&#9776;';b.setAttribute('aria-label',o?'Close menu':'Open menu')});
+document.addEventListener('click',function(e){if(!h.contains(e.target)){closeAll(null);h.classList.remove('menu-open');b.setAttribute('aria-expanded','false');b.innerHTML='&#9776;'}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeAll(null);h.classList.remove('menu-open');b.setAttribute('aria-expanded','false');b.innerHTML='&#9776;'}});
+h.querySelectorAll('.opa-menu a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('menu-open');closeAll(null)})});})();
+</script>
+<!-- OPA-MENU:END -->
 <main id="top">
 <div class="hero">
 <div class="wrap" style="position:relative">
@@ -245,11 +299,11 @@ nav a{white-space:nowrap}.brand{flex-shrink:0}@media (max-width:1360px){nav{gap:
 </div>
 </div>
 <section style="padding:34px 0 0" id="course"><div class="wrap"><div class="soon">
-<div style="flex:1 1 460px"><p class="eyebrow">Early access open now &middot; open to everyone December 28</p>
+<div style="flex:1 1 460px"><p class="eyebrow">Open now &middot; early-bird price ends December 28</p>
 <h2>CPB Exam Prep Course</h2>
 <p>A self-paced online course that teaches US medical billing the way it works on the job, from your first billing word to exam day.</p>
 <ul><li>10 modules &middot; 73 short lessons</li><li>422 practice questions, all explained</li><li>53 job labs with real billing documents</li><li>3 full timed mock exams</li><li>Your own practice EHR: a fictional clinic for hands-on billing</li></ul></div>
-<div class="go"><a class="btn btn-y" href="/join">Join the waitlist</a><span class="small">Waitlist members get the early-bird price.<br><a href="/cpb-mini-mock">Try the free mini mock first</a></span></div>
+<div class="go"><div class="pbox"><p class="pb-main"><b>$119</b></p><p>Waitlist members: <b>$74.99</b> with your early-bird coupon, until December 28.</p><p>Course + From Zero to CPB guide (PDF): <b>$122.99</b>, or <b>$79.99</b> with the coupon.</p><p>In Egypt: <b>2,799 EGP</b> until December 28, then 3,450 EGP.</p></div><a class="btn btn-y" href="https://payhip.com/b/aD7tE">Buy the course</a><a class="btn btn-wl" href="/join">Join the waitlist for the coupon</a><span class="small"><a href="/cpb-mini-mock">Try the free mini mock first</a></span></div>
 </div></div></section>
 <section style="padding:34px 0 0"><div class="wrap"><div style="background:#e4f6f1;border:1px solid #bfe7dc;border-radius:16px;padding:20px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between"><div style="flex:1 1 420px"><p class="eyebrow" style="margin:0 0 6px">Free roadmap</p><h3 style="margin:0 0 4px;font-size:21px">Not sure where to start?</h3><p style="margin:0;color:#5b6b7b">Pick the specialty you want and follow the steps from zero to hired: what to learn, official sources, quick self-checks.</p></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/roadmap?path=coding" style="display:inline-block;text-decoration:none;font-weight:700;border:2px solid #0f2b46;border-radius:999px;padding:8px 16px;background:#fff;color:#0f2b46">Coding</a><a href="/roadmap?path=billing" style="display:inline-block;text-decoration:none;font-weight:700;border:2px solid #0f2b46;border-radius:999px;padding:8px 16px;background:#fff;color:#0f2b46">Billing</a><a href="/roadmap?path=billcred" style="display:inline-block;text-decoration:none;font-weight:700;border:2px solid #0f2b46;border-radius:999px;padding:8px 16px;background:#fff;color:#0f2b46">Billing + credentialing</a><a href="/roadmap?path=cred" style="display:inline-block;text-decoration:none;font-weight:700;border:2px solid #0f2b46;border-radius:999px;padding:8px 16px;background:#fff;color:#0f2b46">Credentialing</a><a href="/roadmap" style="display:inline-block;text-decoration:none;font-weight:700;border:2px solid #0f2b46;border-radius:999px;padding:8px 16px;background:#0f2b46;color:#fff">Not sure yet</a></div></div></div></section>
 <section id="guides">
@@ -272,7 +326,7 @@ nav a{white-space:nowrap}.brand{flex-shrink:0}@media (max-width:1360px){nav{gap:
 <div class="body">
 <h3>The Complete Guide to Provider Credentialing &amp; Enrollment</h3>
 <p class="for">A full course and desk reference for US payer enrollment.</p>
-<ul><li>16 step-by-step modules</li><li>Medicare, Medicaid, CAQH and commercial payers</li><li>16 real-world cases, a practice workshop and answers (Edition 2)</li></ul>
+<ul><li>16 step-by-step modules</li><li>Medicare, Medicaid, CAQH and commercial payers</li><li>16 real-world cases, a practice workshop and answers (Edition 4)</li></ul>
 <div class="act"><a class="btn btn-dark" href="/credentialing">View details</a><a class="link gumroad-button" href="https://optimalpulse.gumroad.com/l/qikms">Free sample</a></div>
 </div>
 </div>

@@ -92,7 +92,7 @@ a.btnlink{display:inline-block;text-decoration:none;font:600 .92rem var(--body);
 .pricenote{font-size:.82rem;color:var(--muted)}
 .addon-guide{display:block;margin:8px 0 4px;font-size:.85rem;font-weight:600;color:var(--ink)}.addon-guide a{color:var(--teal);font-weight:800}
 .cpn{border:2px dashed var(--teal);border-radius:12px;padding:14px 16px;background:var(--surface);color:var(--ink);margin:14px 0 6px}.cpn p{margin:0 0 10px;line-height:1.5}.cpn .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;letter-spacing:.05em;background:var(--teal-soft);color:var(--ink);padding:2px 8px;border-radius:6px;white-space:nowrap}.cpn .cpy{margin-left:6px;font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--sunk);color:var(--ink);border-radius:8px;padding:3px 10px;cursor:pointer}.cpn .btn-buy{margin:8px 0 0}.cpn-sec{padding-top:18px}.cpn-sec .cpn{margin:0 auto;max-width:760px}
-.btn-buy{display:block;text-align:center;background:var(--navy,#0f2b46);color:#fff;font-weight:800;text-decoration:none;padding:12px 18px;border-radius:10px;margin:4px 0 2px}
+.btn-buy{display:block;text-align:center;background:var(--navy,#0f2b46);color:#fff;font-weight:800;text-decoration:none;padding:12px 18px;border-radius:10px;margin:4px 0 2px}.btn-gum{background:var(--surface,#fff);color:var(--ink,#0f2b46);border:2px solid var(--ink,#0f2b46);margin-top:8px}
 .pkg .pp .was{font-weight:600;font-size:.8em;color:var(--muted);text-decoration:line-through;text-decoration-thickness:2px;margin-right:6px}
 .pkg .pp .pwait{display:block;font-family:var(--body,inherit);font-weight:500;font-size:.82rem;color:var(--muted);font-style:italic}
 .pkg .pp .eb{display:block;font-family:var(--body,inherit);font-weight:500;font-size:.78rem;line-height:1.35;color:var(--muted);margin-top:4px}
@@ -421,6 +421,8 @@ h.querySelectorAll('.opa-menu a').forEach(function(a){a.addEventListener('click'
         <p class="small" style="grid-column:1/-1;margin:0;padding:0 4px">Take our <a href="/cpb-mini-mock">free practice exam</a> and watch <a data-udemy-link="billing" href="https://www.udemy.com/course/us-medical-billing-basics-how-a-claim-gets-paid/?couponCode=OPA-WAITLIST-DEC26" target="_blank" rel="noopener">our course on Udemy</a>.</p>
       </div>
       <a class="btn-buy" id="buy-now" href="https://payhip.com/b/aD7tE" target="_blank" rel="noopener">Buy the course on Payhip ↗</a>
+      <a class="btn-buy btn-gum" id="gum-buy" href="https://optimalpulse.gumroad.com/l/cpb-exam-prep-course" target="_blank" rel="noopener" hidden>Pay by card on Gumroad ↗</a>
+      <p class="small" id="gum-note" style="margin:6px 0 4px" hidden>In India or Pakistan? Use code <b>INPK-EARLY</b> on either store. Local tax may be added at checkout. Paying by card from India? Turn on international online payments in your bank app first.</p>
       <a class="btn-buy" id="egp-buy" href="/egypt#order" hidden>Order in Egyptian pounds</a>
       <p class="small muted" id="buy-note">Opens the course on Payhip. You pay there and enter your early-bird coupon at checkout.</p>
       <p class="small muted">Already bought the study guide PDF? You can upgrade to the course + guide bundle within 7 days of your purchase and pay only the difference.</p>
@@ -686,7 +688,7 @@ $("i-country").addEventListener("change",paintPrices);
 /* Buy button follows the option picked (Payhip product per option); course alone when nothing or "Not sure yet" is picked */
 const BUY={"Study guide PDF":["HLIhB","Buy the study guide on Payhip ↗",0,"the study guide"],"Study guide + 3 mocks":["SNPYC","Buy the study guide + 3 mocks on Payhip ↗",0,"the study guide + 3 mocks"],"Course":["aD7tE","Buy the course on Payhip ↗",1,"the course"],"Course + guide PDF":["zBrjw","Buy the course + study guide on Payhip ↗",1,"the course + study guide"]};
 function paintBuy(){const r=document.querySelector('input[name="pkg"]:checked');const b=BUY[r&&r.value]||BUY["Course"];const a=$("buy-now");a.href="https://payhip.com/b/"+b[0];a.textContent=b[1];
- const inpk=["India","Pakistan"].includes($("i-country").value)&&Date.now()<Date.parse("2027-03-31T23:59:59+02:00");$("buy-note").textContent=(b[0]==="aD7tE"&&inpk)?"Opens "+b[3]+" on Payhip. You pay there and enter your coupon at checkout.":(b[2]&&EARLY)?"Opens "+b[3]+" on Payhip. You pay there and enter your early-bird coupon at checkout.":"Opens "+b[3]+" on Payhip. You pay there.";}
+ const inpk=["India","Pakistan"].includes($("i-country").value)&&Date.now()<Date.parse("2027-03-31T23:59:59+02:00");$("buy-note").textContent=(b[0]==="aD7tE"&&inpk)?"Opens the store in a new tab. You pay there and enter your coupon at checkout.":(b[2]&&EARLY)?"Opens "+b[3]+" on Payhip. You pay there and enter your early-bird coupon at checkout.":"Opens "+b[3]+" on Payhip. You pay there.";}
 document.querySelectorAll('input[name="pkg"]').forEach(r=>r.addEventListener("change",paintBuy));paintBuy();
 
 function openOpts(){if(location.hash==="#options"){$("pkg-box").open=true;setTimeout(()=>document.getElementById("options").scrollIntoView({block:"start"}),60)}}openOpts();window.addEventListener("hashchange",openOpts);
@@ -886,5 +888,6 @@ window.FBCFG={stage:"Feedback (Readiness Check)",who:()=>PROFILE?{name:PROFILE.n
 </script>
 <script>(function(){try{if(Date.now()>=Date.parse("2027-01-10T00:00:00+02:00")){document.querySelectorAll("[data-sw=\"2027-01-10\"]").forEach(function(e){e.hidden=e.getAttribute("data-sv")==="before"})}}catch(e){}})();</script>
 <script src="/udemy/udemy-promo.js" defer></script>
+<script>/* Gumroad card button + line: India/Pakistan visitors only, CPB course, until Dec 28 23:59 Cairo */(function(){var a=document.getElementById("buy-now"),g=document.getElementById("gum-buy"),n=document.getElementById("gum-note");if(!a||!g)return;var G="https://optimalpulse.gumroad.com/l/cpb-exam-prep-course",c=document.getElementById("i-country");function s(){var rg=c&&(c.value==="India"||c.value==="Pakistan")&&Date.now()<Date.parse("2026-12-28T23:59:00+02:00");var on=rg&&!a.hidden&&/\/aD7tE$/.test(a.getAttribute("href")||"");g.hidden=!on;n.hidden=!on;g.href=G+"/INPK-EARLY"}new MutationObserver(s).observe(a,{attributes:true,attributeFilter:["href","hidden"]});if(c){c.addEventListener("change",s);c.addEventListener("input",s)}s()})();</script>
 </body>
 </html>

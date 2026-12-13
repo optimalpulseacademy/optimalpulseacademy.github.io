@@ -1,0 +1,34 @@
+name: Udemy coupon check
+
+# Every day at 10:00 UTC = 12:00 PM Cairo (Egypt winter time, UTC+2).
+# Reads public Udemy data only. No logins, passwords, API keys or stored secrets.
+# Uses only the built-in GITHUB_TOKEN to save the switch in udemy/courses.json.
+on:
+  schedule:
+    - cron: "0 10 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the free coupons on Udemy
+        id: chk
+        run: python3 udemy/check_coupons.py
+      - name: Save the switch to the referral link
+        if: steps.chk.outputs.changed == 'true'
+        run: |
+          git config user.name "udemy-coupon-check"
+          git config user.email "actions@users.noreply.github.com"
+          git add udemy/courses.json
+          git commit -m "Udemy: switch course to referral link (daily check)"
+          git push
+      - name: Report that the check is not working
+        if: steps.chk.outputs.unclear == 'true'
+        run: |
+          echo "::error::Udemy did not give a clear answer (blocked or changed). The site keeps the coupon link until the coupon end date. Check the course on Udemy by hand."
+          exit 1

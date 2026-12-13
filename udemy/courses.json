@@ -1,0 +1,29 @@
+{
+  "note": "Free Udemy courses shown on the homepage and /join. status: free or referral. After coupon_end the site shows the referral link even if status still says free. Updated by .github/workflows/udemy-coupon-check.yml.",
+  "courses": [
+    {
+      "key": "billing",
+      "udemy_id": 7481589,
+      "title": "US Medical Billing Basics: How a Claim Gets Paid",
+      "summary": "Follows one doctor's visit from the front desk to a paid claim, with real claim forms and payment notices. About 35 minutes.",
+      "coupon_code": "OPA-WAITLIST-DEC26",
+      "coupon_url": "https://www.udemy.com/course/us-medical-billing-basics-how-a-claim-gets-paid/?couponCode=OPA-WAITLIST-DEC26",
+      "referral_url": "https://www.udemy.com/course/us-medical-billing-basics-how-a-claim-gets-paid/?referralCode=D12DA54AE238C488D1B7",
+      "coupon_end": "2027-01-10T20:25:00+02:00",
+      "coupon_end_label": "January 10, 2027",
+      "status": "free"
+    },
+    {
+      "key": "credentialing",
+      "udemy_id": 7497349,
+      "title": "Medical Credentialing Basics: A Beginner's Guide",
+      "summary": "How a new provider gets approved by insurance companies, and what a credentialing specialist handles day to day. About 30 minutes.",
+      "coupon_code": "OPA-CRED-DEC26",
+      "coupon_url": "https://www.udemy.com/course/medical-credentialing-basics-a-beginners-guide/?couponCode=OPA-CRED-DEC26",
+      "referral_url": "https://www.udemy.com/course/medical-credentialing-basics-a-beginners-guide/?referralCode=A442AD5E9FA3E1A5F203",
+      "coupon_end": "2027-01-12T21:40:00+02:00",
+      "coupon_end_label": "January 12, 2027",
+      "status": "free"
+    }
+  ]
+}

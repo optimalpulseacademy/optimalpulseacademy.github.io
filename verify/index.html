@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Certificate check | OptimalPulse Academy</title>
+<style>
+:root{--bg:#F5F8F9;--card:#fff;--ink:#16283A;--muted:#55687A;--line:#D7E2E6;--navy:#0F2B46;--teal:#0E8C7F;--ok:#0E8C7F;--okbg:#E6F5F2;--no:#A33A2B;--nobg:#FBECEA;--gold:#B7862B}
+@media (prefers-color-scheme:dark){:root{--bg:#0E1A24;--card:#152431;--ink:#E6EEF2;--muted:#9DB0BE;--line:#27394A;--ok:#4CC3B3;--okbg:#123430;--no:#F08A7A;--nobg:#3A1D19}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+header{background:var(--navy);padding:14px max(16px,env(safe-area-inset-left,0px))}
+.brand{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:18px}
+.brand svg{flex:none}
+.brand small{display:block;font-size:11px;letter-spacing:.3em;color:#4CC3B3;font-weight:700}
+main{max-width:720px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left,0px)) 48px}
+h1{font-size:clamp(26px,5vw,34px);line-height:1.15;margin:0 0 6px}
+.lead{color:var(--muted);margin:0 0 18px}
+form{display:flex;flex-wrap:wrap;gap:10px}
+label{display:block;font-weight:600;margin-bottom:6px;width:100%}
+input{flex:1 1 260px;min-width:0;font:600 17px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);text-transform:uppercase}
+button{font:600 16px/1 inherit;padding:12px 20px;border:0;border-radius:10px;background:var(--teal);color:#fff;cursor:pointer}
+.res{margin-top:22px;border-radius:14px;padding:20px;border:1px solid var(--line);background:var(--card)}
+.res.ok{border-color:var(--ok);box-shadow:inset 6px 0 0 var(--ok)}
+.res.no{border-color:var(--no);box-shadow:inset 6px 0 0 var(--no)}
+.status{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;margin:0 0 14px}
+.ok .status{color:var(--ok)}.no .status{color:var(--no)}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:10px 18px;margin:0}
+dt{color:var(--muted)}dd{margin:0;font-weight:600;min-width:0;overflow-wrap:anywhere}
+dd.name{font-size:20px}
+.foot{margin-top:28px;font-size:14px;color:var(--muted)}
+.foot a{color:var(--teal)}
+</style>
+</head>
+<body>
+<header><a class="brand" href="https://optimalpulseacademy.com/"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17" cy="17" r="10" fill="#0E8C7F"/><path d="M12 17.5l3.4 3.4 6.6-7.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>OptimalPulse<small>ACADEMY</small></span></a></header>
+<main>
+<h1>Certificate check</h1>
+<p class="lead">Enter the certificate ID printed under the QR code, for example OPA-CPB-2026-ABC234 or OPA-CR-2026-ABC234.</p>
+<form id="f" autocomplete="off">
+<label for="id">Certificate ID</label>
+<input id="id" maxlength="24" placeholder="OPA-CR-2026-XXXXXX" spellcheck="false">
+<button type="submit">Check</button>
+</form>
+<div id="out" aria-live="polite"></div>
+<p class="foot">OptimalPulse Academy is an independent educational publisher. Its certificates of completion are not professional certifications. Questions: <a href="mailto:info@optimalpulseacademy.com">info@optimalpulseacademy.com</a></p>
+</main>
+<script>
+(function(){
+var host=location.hostname;
+var API=(host==="optimalpulseacademy.com"||host==="www.optimalpulseacademy.com")?"https://learn.optimalpulseacademy.com":"";
+var out=document.getElementById("out"),inp=document.getElementById("id");
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function fmt(d){var p=String(d).split("-");if(p.length!==3)return d;var m=["January","February","March","April","May","June","July","August","September","October","November","December"][+p[1]-1];return m?m+" "+(+p[2])+", "+p[0]:d}
+function show(kind,title,rows,note){out.textContent="";var box=el("div","res "+kind);box.appendChild(el("p","status",(kind==="ok"?"✓ ":kind==="no"?"✕ ":"")+title));
+ if(rows){var dl=el("dl");rows.forEach(function(r){dl.appendChild(el("dt",null,r[0]));dl.appendChild(el("dd",r[2]||null,r[1]))});box.appendChild(dl)}
+ if(note)box.appendChild(el("p",null,note));out.appendChild(box)}
+function check(id){id=String(id||"").trim().toUpperCase();if(!id)return;inp.value=id;
+ show("","Checking…");
+ fetch(API+"/api/verify?id="+encodeURIComponent(id),{cache:"no-store"}).then(function(r){return r.json().catch(function(){return{}})}).then(function(r){
+  if(r&&r.valid){show("ok","Valid certificate",[["Name",r.name,"name"],["Course",r.course],["Completion date",fmt(r.date)],["Certificate ID",r.id]]);return}
+  if(r&&r.ok){show("no","Certificate not found",null,"We have no certificate with this ID. Check the ID and try again, or email info@optimalpulseacademy.com.");return}
+  if(r&&r.busy){show("no","Too many checks",null,"Please wait a few minutes and try again.");return}
+  show("no","We couldn't check right now",null,"Please try again in a minute.");
+ }).catch(function(){show("no","We couldn't check right now",null,"Please try again in a minute.")})}
+document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();var v=inp.value;try{history.replaceState(null,"","?id="+encodeURIComponent(v.trim().toUpperCase()))}catch(x){}check(v)});
+var q=new URLSearchParams(location.search).get("id");if(q)check(q);
+})();
+</script>
+</body>
+</html>

@@ -354,7 +354,7 @@ h.querySelectorAll('.opa-menu a').forEach(function(a){a.addEventListener('click'
 <main id="v-intro">
   <section class="hero gutter"><div class="inner">
     <div>
-      <span class="eyebrow">Waitlist · The course is open now · Early-bird price until December 28</span>
+      <span class="eyebrow">Waitlist · The course is open now<span data-sw="2026-12-29" data-sv="before"> · Early-bird price until December 28</span></span>
       <h1 style="margin-top:10px">Are you ready to work in <span>US medical billing?</span></h1>
       <p class="lead">30 free questions in the style of the CPB (Certified Professional Biller) exam. Instant score by exam area, an explanation for every answer and a study plan built from your results. Free.</p>
       <p class="small" id="cpn-line" style="margin-top:2px;color:var(--on-navy-muted)">Start the check to join the waitlist and see your early-bird coupon right away.</p>
@@ -413,7 +413,7 @@ h.querySelectorAll('.opa-menu a').forEach(function(a){a.addEventListener('click'
       <div class="pkgs" role="radiogroup" aria-label="Package options" id="pkgs">
         <label class="pkg"><input type="radio" name="pkg" value="Study guide PDF"><span class="pn">Study guide (PDF)</span><span class="pp" data-p="guide"></span><ul><li>From Zero to CPB, 205 pages</li><li>Read on any device</li></ul></label>
         <label class="pkg" id="pkg-guidemock"><input type="radio" name="pkg" value="Study guide + 3 mocks"><span class="pn">Study guide + 3 mock exams</span><span class="pp" data-p="guidemock"></span><ul><li>Study guide PDF</li><li>Three full 135-question timed mocks</li><li>Explanations for every answer</li></ul></label>
-        <label class="pkg"><span class="tag">Best value</span><input type="radio" name="pkg" value="Course"><span class="pn">Course</span><span class="pp" data-p="course"></span><span class="addon-guide" id="addon-guide" hidden>Add the From Zero to CPB guide (PDF) for <a href="https://optimalpulse.gumroad.com/l/hvibv" target="_blank" rel="noopener">$9.99</a>.</span><ul><li>10 self-paced modules from zero</li><li>Quizzes with a 70% pass mark</li><li>3 full mock exams included</li><li>Your own practice EHR</li><li>Certificate of completion</li><li>One year of access</li></ul></label>
+        <label class="pkg"><span class="tag">Best value</span><input type="radio" name="pkg" value="Course"><span class="pn">Course</span><span class="pp" data-p="course"></span><span class="addon-guide" id="addon-guide" hidden>Add the From Zero to CPB guide (PDF) for <a href="https://optimalpulse.gumroad.com/l/hvibv" target="_blank" rel="noopener">$9.99</a>.</span><ul><li>10 self-paced modules from zero</li><li>Quizzes with a 70% pass mark</li><li>3 full mock exams included</li><li>Your own practice EHR</li><li>Certificate of completion</li><li>One year of access<span data-sw="2026-12-29" data-sv="before"> (13 months if you buy by December 28)</span></li></ul></label>
         <p class="small" id="both-note" hidden style="grid-column:1/-1;margin:0;padding:10px 14px;border:1px dashed var(--teal);border-radius:10px"><span data-sw="2027-01-10" data-sv="before">Both courses: <b>$159</b> instead of $268 at regular prices, until January 9, 2027.</span><span data-sw="2027-01-10" data-sv="after" hidden>Both courses: <b>$219</b> instead of $268.</span> <a href="https://payhip.com/b/9zFXn" target="_blank" rel="noopener">Get both courses</a> (CPB Exam Prep Course + Credential Ready)</p>
         <label class="pkg" id="pkg-bundle"><input type="radio" name="pkg" value="Course + guide PDF"><span class="pn">Course + study guide PDF</span><span class="pp" data-p="bundle"></span><ul><li>Everything in the course</li><li>Plus the study guide PDF</li><li>3 mock exams included</li><li>Your own practice EHR</li></ul></label>
         <label class="pkg egonly"><span class="tag" style="background:var(--teal-soft);color:var(--teal)">Egypt only</span><input type="radio" name="pkg" value="Course + printed guide (Egypt)"><span class="pn">Course + printed study guide</span><span class="pp" data-p="printed"></span><ul><li>Everything in the course</li><li>Printed From Zero to CPB book</li><li>Delivery anywhere in Egypt included</li><li>3 mock exams included</li><li>Your own practice EHR</li></ul></label>
@@ -458,7 +458,7 @@ h.querySelectorAll('.opa-menu a').forEach(function(a){a.addEventListener('click'
       <span class="stepno">You're on the waitlist</span>
       <h2>Here's what the course will teach you, step by step</h2>
       <div class="cpn" data-cpn hidden></div>
-      <p class="small muted">The course is open now, with the early-bird price for waitlist members until December 28. It starts from zero, so no billing background is needed.<span class="ebmsg"></span></p>
+      <p class="small muted">The course is open now<span data-sw="2026-12-29" data-sv="before">, with the early-bird price for waitlist members until December 28</span>. It starts from zero, so no billing background is needed.<span class="ebmsg"></span></p>
       <ol class="plan modlist">
         <li><span><b>Modules 1A and 1B · Types of insurance.</b> Medicare, Medicaid, commercial plans, TRICARE and more, and which one pays first.</span></li>
         <li><span><b>Module 2 · Reimbursement and collections.</b> Allowed amounts, deductibles, coinsurance, write-offs and patient balances.</span></li>
@@ -547,7 +547,7 @@ h.querySelectorAll('.opa-menu a').forEach(function(a){a.addEventListener('click'
       <p class="small muted">Built from your 30 answers. Each area shows the course module that teaches it.</p>
       <ol class="plan" id="r-plan"></ol>
     </div>
-    <div class="card next full"><span class="eyebrow">You are on the waitlist</span><h2 style="font-size:1.35rem">Your early access is open</h2><p class="saved" id="r-saved" style="color:var(--ink)"></p><div class="prod"><div class="ebnext"><b>What happens next</b><span class="small ebmsg" style="color:var(--on-navy-muted)"></span></div><div><b>Until then</b><span class="small" style="color:var(--on-navy-muted)">Review every miss below and write the rule in your own words. The course modules shown next to each area teach it from the start.</span></div></div></div>
+    <div class="card next full"><span class="eyebrow">You are on the waitlist</span><h2 style="font-size:1.35rem"><span data-sw="2026-12-29" data-sv="before">Your early access is open</span><span data-sw="2026-12-29" data-sv="after" hidden>The course is open now</span></h2><p class="saved" id="r-saved" style="color:var(--ink)"></p><div class="prod"><div class="ebnext"><b>What happens next</b><span class="small ebmsg" style="color:var(--on-navy-muted)"></span></div><div><b>Until then</b><span class="small" style="color:var(--on-navy-muted)">Review every miss below and write the rule in your own words. The course modules shown next to each area teach it from the start.</span></div></div></div>
     <div class="card full">
       <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><h2 style="font-size:1.2rem">Answer review</h2>
         <div class="filters" id="filters"><button data-f="all" aria-pressed="true">All</button><button data-f="no" aria-pressed="false">Incorrect</button><button data-f="flag" aria-pressed="false">Flagged</button></div></div>
@@ -817,11 +817,11 @@ function finish(){clearInterval(tick);S.status="done";clear();
  else if(used/N<20)plan.push(`<b>Slow down a little.</b> You averaged ${Math.max(1,Math.round(used/N))} seconds a question. On exam day, read every case fully: you have about 1 minute 45 seconds for each question.`);
  else plan.push(`<b>Keep your pace.</b> At ${Math.round(used/N)} seconds a question you'd finish the real exam in time. Practice under the full 4-hour clock to build stamina.`);
  if(S.flag.some(Boolean))plan.push(`<b>Look at your flagged questions.</b> Use the Flagged filter below. They show where you were unsure, even when you guessed right.`);
- plan.push(`<b>Use the course for your weak areas.</b> Each area above shows the module that teaches it. Early access is open now for waitlist members, and the course includes three full 135-question mocks.`);
+ plan.push(`<b>Use the course for your weak areas.</b> Each area above shows the module that teaches it. ${Date.now()<Date.parse("2026-12-29T00:00:00+02:00")?"Early access is open now for waitlist members":"The course is open now"}, and the course includes three full 135-question mocks.`);
  $("r-plan").innerHTML=plan.map(x=>`<li><span>${x}</span></li>`).join("");
  if(PROFILE){PROFILE.attempt=(PROFILE.attempt||0)+1;try{localStorage.setItem("opa-cpb-wait-profile",JSON.stringify(PROFILE))}catch(e){}
   send({stage:S.mode==="study"?"Finished (learning mode)":"Finished (timed)",score:pct,correct:c+"/"+N,time:fmt(used),areas:per.map(p=>AREAS[p.a]+" "+p.g+"/"+p.t).join("; ")});
-  $("r-saved").textContent=`Your spot is saved, ${PROFILE.name.split(" ")[0]}. Option you picked: ${PROFILE.pkg}. We will email ${PROFILE.email} within 1 working day.`}
+  $("r-saved").textContent=`Your spot is saved, ${PROFILE.name.split(" ")[0]}. Option you picked: ${PROFILE.pkg}.${(cpnOn()&&PROFILE.country!=="Egypt")||(PROFILE.country==="India"||PROFILE.country==="Pakistan")?" The coupon above is all you need.":""}`}
  S.right=right;S.pct=pct;filter="all";document.querySelectorAll("#filters button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f==="all"));renderReview()}
 function renderReview(){const L="ABCD";
  $("r-review").innerHTML=Q.map((q,i)=>{const ok=S.right[i],o=shown(i),ya=S.ans[i],ci=S.order[i].indexOf(q.k);
@@ -889,6 +889,7 @@ window.FBCFG={stage:"Feedback (Readiness Check)",who:()=>PROFILE?{name:PROFILE.n
  addEventListener("pagehide",flush);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush()});
 })();
 </script>
+<script>(function(){try{if(Date.now()>=Date.parse("2026-12-29T00:00:00+02:00")){document.querySelectorAll("[data-sw=\"2026-12-29\"]").forEach(function(e){e.hidden=e.getAttribute("data-sv")==="before"})}}catch(e){}})();</script>
 <script>(function(){try{if(Date.now()>=Date.parse("2027-01-10T00:00:00+02:00")){document.querySelectorAll("[data-sw=\"2027-01-10\"]").forEach(function(e){e.hidden=e.getAttribute("data-sv")==="before"})}}catch(e){}})();</script>
 <script src="/udemy/udemy-promo.js" defer></script>
 <script>/* Gumroad card button + line: India/Pakistan visitors only, CPB course, until Dec 28 23:59 Cairo */(function(){var a=document.getElementById("buy-now"),g=document.getElementById("gum-buy"),n=document.getElementById("gum-note");if(!a||!g)return;var G="https://optimalpulse.gumroad.com/l/cpb-exam-prep-course",c=document.getElementById("i-country");function s(){var rg=c&&(c.value==="India"||c.value==="Pakistan")&&Date.now()<Date.parse("2026-12-28T23:59:00+02:00");var on=rg&&!a.hidden&&/\/aD7tE$/.test(a.getAttribute("href")||"");g.hidden=!on;n.hidden=!on;g.href=G+"/INPK-EARLY"}new MutationObserver(s).observe(a,{attributes:true,attributeFilter:["href","hidden"]});if(c){c.addEventListener("change",s);c.addEventListener("input",s)}s()})();</script>

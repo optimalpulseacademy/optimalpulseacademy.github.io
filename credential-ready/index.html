@@ -82,7 +82,7 @@ footer{background:#0f2b46;color:#c9d6e2;font-size:14px;padding:30px 0}footer a{c
 @media (max-width:860px){.hero .grid,.who{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.mods{grid-template-columns:1fr}h1{font-size:40px}}
 @media (max-width:560px){.cards{grid-template-columns:1fr}h1{font-size:34px}section{padding:48px 0}}
 [hidden]{display:none!important}
-</style>
+#buy-options{scroll-margin-top:96px;border-radius:14px}#buy-options:target{animation:buyo 1.8s ease-out}@keyframes buyo{0%,60%{box-shadow:0 0 0 10px #fff,0 0 0 13px #5B4FD6}100%{box-shadow:0 0 0 10px transparent,0 0 0 13px transparent}}@media (prefers-reduced-motion:reduce){#buy-options:target{animation:none}}</style>
 </head>
 <body>
 <!-- OPA-MENU:START (one main menu for the whole site; edit here and re-run apply_menu.py) -->
@@ -139,7 +139,7 @@ footer{background:#0f2b46;color:#c9d6e2;font-size:14px;padding:30px 0}footer a{c
 <a class="opa-l" href="/egypt">&#127466;&#127468; Egypt</a>
 <a class="opa-l earn" href="/affiliate">Earn 25%</a>
 </div>
-<a class="opa-cta" href="/join#options">Get the course</a>
+<a class="opa-cta" href="#buy-options">Get the course</a>
 <button type="button" class="opa-burger" id="opa-burger" aria-expanded="false" aria-controls="opa-menu" aria-label="Open menu">&#9776;</button>
 </div>
 </div>
@@ -161,10 +161,12 @@ h.querySelectorAll('.opa-menu a').forEach(function(a){a.addEventListener('click'
 <p class="eyebrow">New course<span data-sw="2027-01-10" data-sv="before"> · early-bird price until January 9</span></p>
 <h1>Credential Ready</h1>
 <p class="lead">A job-readiness course for entry-level credentialing roles. Learn provider credentialing and payer enrollment the way the job is done: CAQH, Medicare PECOS and the CMS-855 forms, Medicaid, commercial payers, contracting and follow-up.</p>
-<div class="price" data-sw="2027-01-10" data-sv="before"><b>$89</b><s>$149</s><span>Early-bird price until January 9, 2027</span></div><div class="price" data-sw="2027-01-10" data-sv="after" hidden><b>$149</b></div>
-<p class="small" style="margin:8px 0 16px"><a href="/egypt"><span data-sw="2027-01-10" data-sv="before">In Egypt: 2,999 EGP until January 9, 2027</span><span data-sw="2027-01-10" data-sv="after" hidden>In Egypt: 3,999 EGP</span></a></p>
-<p class="small" id="both-courses" style="margin:-6px 0 16px"><span data-sw="2027-01-10" data-sv="before">Both courses: <b>$159</b> instead of $268 at regular prices, until January 9, 2027.</span><span data-sw="2027-01-10" data-sv="after" hidden>Both courses: <b>$219</b> instead of $268.</span> <a href="https://payhip.com/b/9zFXn">Get both courses</a> (CPB Exam Prep Course + Credential Ready)</p>
+<div id="buy-options">
+<div class="price" data-sw="2027-01-10" data-sv="before"><b>$69</b><span>Early-bird price until January 9, 2027 (regular price $89)</span></div><div class="price" data-sw="2027-01-10" data-sv="after" hidden><b>$89</b></div>
+<p class="small" style="margin:8px 0 16px"><a href="/egypt"><span data-sw="2027-01-10" data-sv="before">In Egypt: 2,299 EGP until January 9, 2027 (regular price 2,999 EGP)</span><span data-sw="2027-01-10" data-sv="after" hidden>In Egypt: 2,999 EGP</span></a></p>
+<p class="small" id="both-courses" style="margin:-6px 0 16px"><span>Both courses: <b>$159</b>. Regular prices: $119 + $89 = $208.</span> <a href="https://payhip.com/b/9zFXn">Get both courses</a> (CPB Exam Prep Course + Credential Ready)</p>
 <div class="btns"><a class="btn btn-main" id="buy1" href="https://payhip.com/b/Ek0zj">Get the course</a><a class="btn btn-line" href="#check">Take the free readiness check</a></div>
+</div>
 <p class="small" style="margin-top:14px">Self-paced · narrated lessons · phone, tablet or computer · 1 year of access</p>
 </div>
 <div><img src="/credential-ready/cover.png" alt="Credential Ready course: 13 modules, 76 lessons, job labs, 18 job tools, guide and toolkit included" width="1600" height="1200"></div>
@@ -230,7 +232,7 @@ h.querySelectorAll('.opa-menu a').forEach(function(a){a.addEventListener('click'
 <div id="v-q" hidden><div class="prog"><i id="c-bar"></i></div><p class="small" id="c-num"></p><p class="q" id="c-q"></p><div id="c-opts"></div>
 <div class="row"><span class="small">Pick an answer to continue.</span><button class="btn btn-line" id="c-next" disabled>Next</button></div></div>
 <div id="v-r" hidden><p class="small">Your result</p><p class="score" id="r-score"></p><p id="r-msg"></p>
-<div class="btns" style="margin:14px 0"><a class="btn btn-main" id="buy2" href="https://payhip.com/b/Ek0zj">Get the course<span data-sw="2027-01-10" data-sv="before">: $89 until January 9</span><span data-sw="2027-01-10" data-sv="after" hidden>: $149</span></a></div>
+<div class="btns" style="margin:14px 0"><a class="btn btn-main" id="buy2" href="https://payhip.com/b/Ek0zj">Get the course<span data-sw="2027-01-10" data-sv="before">: $69 until January 9</span><span data-sw="2027-01-10" data-sv="after" hidden>: $89</span></a></div>
 <h3 style="margin-top:22px">Every answer explained</h3><div id="r-rev"></div></div>
 </div></div></section>
 
@@ -247,7 +249,7 @@ h.querySelectorAll('.opa-menu a').forEach(function(a){a.addEventListener('click'
 
 <section class="final"><div class="wrap">
 <h2>Start your credentialing career</h2>
-<p data-sw="2027-01-10" data-sv="before">Early-bird price $89 until January 9, 2027. Then $149.</p><p data-sw="2027-01-10" data-sv="after" hidden>Price: $149.</p>
+<p data-sw="2027-01-10" data-sv="before">Early-bird price until January 9, 2027: $69 (regular price $89).</p><p data-sw="2027-01-10" data-sv="after" hidden>Price: $89.</p>
 <div class="btns" style="justify-content:center"><a class="btn btn-main" id="buy3" href="https://payhip.com/b/Ek0zj">Get the course</a></div>
 <p class="small" style="color:#d8d5f5;margin-top:10px">Prefer Gumroad? <a id="buy4" style="color:#fff" href="https://optimalpulse.gumroad.com/l/credential-ready?utm_source=site&amp;utm_campaign=credential-ready">Buy the same course on Gumroad</a>.</p>
 <p class="small" style="color:#d8d5f5;margin-top:16px">Built by a US medical biller with nearly 5 years of hands-on experience and an AAPC coding certification (CPC). Independent training, not affiliated with or endorsed by NAMSS, AAPC, CAQH or CMS. Completing the course does not guarantee employment.</p>
